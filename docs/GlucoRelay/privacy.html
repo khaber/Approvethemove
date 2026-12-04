@@ -73,7 +73,7 @@
   <div class="container">
     <div class="privacy-content">
       <h1>GlucoRelay &mdash; Privacy Policy &amp; Terms of Use</h1>
-      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 4, 2026</p>
+      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 5, 2026</p>
 
       <p class="lead">This document contains both the <strong>Privacy Policy</strong> and the <strong>Terms of Use</strong> for GlucoRelay. Please read both sections carefully before using the App. Above all, please read the Medical Disclaimer in Part II: <strong>GlucoRelay is not a medical device and must never replace your primary CGM app, receiver, or blood glucose meter.</strong></p>
 
@@ -118,9 +118,9 @@
       <p>If you enable Follower Sharing, your glucose readings and a display name you set are uploaded to Apple's CloudKit <strong>public</strong> database under an 8-character share code. Access is protected by the secrecy of that code &mdash; anyone who has the code can read what you share, so treat it like a password and only give it to people you trust. Shared readings are set to expire after about 24 hours and are cleaned up periodically; because no server of ours manages Follower Sharing, cleanup happens opportunistically during later uploads rather than at an exact time. Stopping sharing deactivates your code so no new readings are published. You can also delete shared data sooner by turning the feature off and removing the app.</p>
 
       <h3>5.2 Closed-App Relay</h3>
-      <p>iOS stops GlucoRelay when you swipe it away and only wakes it now and then while your phone is locked. If you turn on &ldquo;Alerts When GlucoRelay Is Closed&rdquo; (Settings &rarr; Alert Settings &rarr; While Closed; the App asks you to confirm first), the GlucoRelay relay, a service run by Approve The Move on Cloudflare, checks your Dexcom Share, LibreLinkUp, or Nightscout account for you about every 5 minutes. It sends your alerts and Live Activity updates through Apple Push Notification service. While it is on, the relay stores:</p>
+      <p>iOS stops GlucoRelay when you swipe it away and only wakes it now and then while your phone is locked. If you turn on &ldquo;Alerts When GlucoRelay Is Closed&rdquo; (Settings &rarr; Alert Settings &rarr; While Closed; the App asks you to confirm first), the GlucoRelay relay, a service run by Approve The Move on Cloudflare, checks your Dexcom Share, LibreLinkUp, Nightscout, or Medtronic CareLink account for you about every 5 minutes. It sends your alerts and Live Activity updates through Apple Push Notification service. While it is on, the relay stores:</p>
       <ul>
-        <li>your CGM sign-in (username and password, or Nightscout address and token), encrypted with AES-256-GCM;</li>
+        <li>your CGM sign-in (username and password, or Nightscout address and token), encrypted with AES-256-GCM. For Medtronic CareLink, the App instead asks you to sign in to CareLink once more when you turn the relay on; that sign-in, a renewable CareLink token (never your password) and your CareLink region, goes only to the relay, which keeps it encrypted and renews it with Medtronic as needed. The App deletes its copy once the relay has it, and your own CareLink connection in the App is not affected;</li>
         <li>your alert settings, glucose unit, time zone, and the name you set for alerts;</li>
         <li>this iPhone&rsquo;s push addresses (its notification and Live Activity tokens) and the App&rsquo;s version;</li>
         <li>your last 3 hours of glucose readings, which it needs to work out alerts. Older readings are deleted.</li>
@@ -376,7 +376,7 @@
       </ul>
       <p>We commit to responding to all privacy-related inquiries within <strong>30 days</strong> of receipt. For GDPR-related requests, we will respond within the legally required timeframe of one calendar month.</p>
 
-      <p class="legal-meta">Document version 3.1 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 4, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
+      <p class="legal-meta">Document version 3.2 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 5, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
     </div>
   </div>
 
