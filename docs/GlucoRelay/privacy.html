@@ -104,7 +104,7 @@
       <!-- 4. Data Storage -->
       <h2>4. Data Storage</h2>
       <ul>
-        <li><strong>On your device.</strong> Glucose data, settings, and preferences are stored locally on your iPhone and Apple Watch. GlucoRelay does not keep your glucose history in a private iCloud container; the only time data leaves your device through iCloud is the optional Follower Sharing feature described below.</li>
+        <li><strong>On your device.</strong> Glucose data, settings, and preferences are stored locally on your iPhone. GlucoRelay does not keep your glucose history in iCloud. Data leaves your device only through the optional features in Section 5.</li>
         <li><strong>Sign-in credentials</strong> for the CGM source you connect &mdash; which, depending on the provider, includes your account <strong>password</strong> as well as any session tokens &mdash; are stored in the iOS <strong>Keychain</strong>, Apple's encrypted credential storage. They stay on your device and are sent only to your CGM provider's own service to sign in. The one exception is the optional closed-app relay (Section 5.2): if you turn it on, your sign-in is sent to the relay, which stores it encrypted. Some providers (such as Dexcom Share and LibreLinkUp) require the app to re-authenticate with your password when a session expires, which is why the password itself is retained.</li>
         <li><strong>No server of ours by default.</strong> Data flows directly between your device and your CGM provider's cloud service. The only exception is the optional closed-app relay (Section 5.2), which is off unless you turn it on.</li>
         <li><strong>Calendar (optional, CarPlay).</strong> If you enable the CarPlay calendar feature, GlucoRelay writes your latest glucose readings into a dedicated on-device "GlucoRelay" calendar so they can appear on CarPlay. It uses write-only calendar access, prefers a local (non-iCloud) calendar, and never reads your other calendar events.</li>
@@ -114,8 +114,32 @@
       <h2>5. Optional Features That Send Data Off Your Device</h2>
       <p>Two optional features send data off your device. Both are off unless you turn them on.</p>
 
-      <h3>5.1 Follower Sharing</h3>
-      <p>If you enable Follower Sharing, your glucose readings and a display name you set are uploaded to Apple's CloudKit <strong>public</strong> database under an 8-character share code. Access is protected by the secrecy of that code &mdash; anyone who has the code can read what you share, so treat it like a password and only give it to people you trust. Shared readings are set to expire after about 24 hours and are cleaned up periodically; because no server of ours manages Follower Sharing, cleanup happens opportunistically during later uploads rather than at an exact time. Stopping sharing deactivates your code so no new readings are published. You can also delete shared data sooner by turning the feature off and removing the app.</p>
+      <h3>5.1 Share with Family</h3>
+      <p>Share with Family lets up to 5 people follow your glucose on their own iPhones. It works through the closed-app relay (Section 5.2), so it is available only while the relay is on. You invite each person with a one-time link that expires after 24 hours. The invite token is in the part of the link after &ldquo;#&rdquo;, which browsers never send to our website.</p>
+      <p>For your side of sharing, the relay stores the following, on top of what is listed in Section 5.2:</p>
+      <ul>
+        <li>the name your followers see (you choose it);</li>
+        <li>a keyed fingerprint of the CGM account you share (never your password). If you sign in to a different account, your followers are disconnected rather than shown someone else&rsquo;s readings;</li>
+        <li>pending invites: a fingerprint of each invite, the private label you gave it, and when it expires. These are deleted after 24 hours, or when the invite is used or cancelled.</li>
+      </ul>
+      <p>For each follower, the relay stores:</p>
+      <ul>
+        <li>a fingerprint of a random secret their iPhone created (never the secret itself), the private label you gave them, when they started following, and when their app last checked in;</li>
+        <li>their iPhone&rsquo;s push addresses (notification, Live Activity, and widget tokens) and the App&rsquo;s version;</li>
+        <li>their own alert settings and ranges, glucose unit, and time zone;</li>
+        <li>whether their notifications, time-sensitive alerts, critical alerts, and Live Activities are allowed.</li>
+      </ul>
+      <p>The relay does not store a follower&rsquo;s name, email address, or phone number. Glucose readings are not copied into follower records. Followers receive your readings (the last 3 hours), alerts, and Live Activity updates from your record. You see each follower&rsquo;s label, when they last checked in, and whether their notifications are on. You never see their alert settings.</p>
+      <p>A follower&rsquo;s data is deleted when any of these happens:</p>
+      <ul>
+        <li>you remove them, or stop sharing with everyone;</li>
+        <li>they stop following;</li>
+        <li>you turn the relay off, or sign in to a different CGM account;</li>
+        <li>your own relay data is deleted after 90 days without contact;</li>
+        <li>their App hasn&rsquo;t checked in for 90 days. They get one reminder a week before.</li>
+      </ul>
+      <p>In every case except when the follower stops following, the follower gets a final &ldquo;sharing ended&rdquo; notification.</p>
+      <p>Earlier test builds offered &ldquo;Follower Sharing&rdquo; through Apple&rsquo;s CloudKit public database with an 8-character share code. That method has been retired: the App no longer uploads readings there, and it deletes the old records it created.</p>
 
       <h3>5.2 Closed-App Relay</h3>
       <p>iOS stops GlucoRelay when you swipe it away and only wakes it now and then while your phone is locked. If you turn on &ldquo;Alerts When GlucoRelay Is Closed&rdquo; (Settings &rarr; Alert Settings &rarr; While Closed; the App asks you to confirm first), the GlucoRelay relay, a service run by Approve The Move on Cloudflare, checks your Dexcom Share, LibreLinkUp, Nightscout, Medtronic CareLink, or Medtrum EasyView account for you about every 5 minutes. It sends your alerts and Live Activity updates through Apple Push Notification service. While it is on, the relay stores:</p>
@@ -130,12 +154,12 @@
       <!-- 6. Data We Do NOT Collect -->
       <h2>6. Data We Do NOT Collect</h2>
       <ul>
-        <li>No personal information (name, email, phone). If you turn on the closed-app relay, it stores your CGM sign-in, which may be an email address, and the name you set for alerts (Section 5.2).</li>
+        <li>No personal information (name, email, phone). If you turn on the closed-app relay, it stores your CGM sign-in, which may be an email address, and the name you set for alerts; Share with Family also stores the name your followers see (Sections 5.1 and 5.2).</li>
         <li>No analytics, tracking, or advertising frameworks</li>
         <li>No telemetry</li>
         <li>No data sold or shared with third parties (your CGM sign-in goes only to your own CGM provider, and to our relay if you turn it on; see Sections 4 and 5.2)</li>
       </ul>
-      <p><strong>We do not sell, rent, or trade any personal information.</strong> Unless you turn on the closed-app relay, there is no personal data in our hands at all. If you do, the relay holds only what Section 5.2 lists, uses it only to send your alerts, and deletes it when you turn the relay off.</p>
+      <p><strong>We do not sell, rent, or trade any personal information.</strong> Unless you turn on the closed-app relay, there is no personal data in our hands at all. If you do, the relay holds only what Sections 5.1 and 5.2 list, uses it only to send your alerts and your followers&rsquo; alerts, and deletes it when you turn the relay off.</p>
 
       <!-- 7. Third-Party Services -->
       <h2>7. Third-Party Services</h2>
@@ -147,30 +171,30 @@
 
       <!-- 9. Children's Privacy -->
       <h2>9. Children's Privacy</h2>
-      <p>GlucoRelay may be used by parents to monitor their children's glucose levels. Apart from what the optional closed-app relay stores while it is on (Section 5.2), the App does not collect personal information from children or from any user of any age, and we do not knowingly collect personal information from children under 13 (COPPA, United States) or process personal data of minors under the applicable age of digital consent (GDPR, EEA). If a child&rsquo;s CGM account is used with the closed-app relay, a parent or guardian should be the one to turn it on. Without the relay, parents and guardians can allow children to use GlucoRelay knowing that no personal information is collected, stored, or shared by us &mdash; while keeping in mind the Medical Disclaimer in Part II, which applies equally when the App is used to view a child's readings.</p>
+      <p>GlucoRelay may be used by parents to monitor their children's glucose levels. Apart from what the optional closed-app relay and Share with Family store while they are on (Sections 5.1 and 5.2), the App does not collect personal information from children or from any user of any age, and we do not knowingly collect personal information from children under 13 (COPPA, United States) or process personal data of minors under the applicable age of digital consent (GDPR, EEA). If a child&rsquo;s CGM account is used with the closed-app relay, a parent or guardian should be the one to turn it on. Without the relay, parents and guardians can allow children to use GlucoRelay knowing that no personal information is collected, stored, or shared by us &mdash; while keeping in mind the Medical Disclaimer in Part II, which applies equally when the App is used to view a child's readings.</p>
 
       <!-- 10. Your Rights Under Applicable Laws -->
       <h2>10. Your Rights Under Applicable Laws</h2>
-      <p>We respect and support the privacy rights granted to individuals under applicable data protection legislation worldwide. Unless you turn on the closed-app relay, we hold no personal data about you, so most of these rights are satisfied by default: your data lives on your device, in your iOS Keychain, and (only if you enable Follower Sharing) in Apple's CloudKit under your control. If you turn on the relay, it holds the data listed in Section 5.2, and you can delete all of it at any time by turning the relay off.</p>
+      <p>We respect and support the privacy rights granted to individuals under applicable data protection legislation worldwide. Unless you turn on the closed-app relay, we hold no personal data about you, so most of these rights are satisfied by default: your data lives on your device and in your iOS Keychain. If you turn on the relay, it holds the data listed in Section 5.2 (and, if you use Share with Family, Section 5.1), and you can delete all of it at any time by turning the relay off.</p>
 
       <h3>10.1 Controls Available to You</h3>
       <ul>
         <li>You can disconnect from any CGM source at any time, which removes stored session tokens.</li>
         <li>You can delete the App to remove all locally stored data, including Keychain credentials.</li>
         <li>You can revoke HealthKit access in iOS Settings at any time.</li>
-        <li>You can stop Follower Sharing at any time, which deactivates your share code.</li>
+        <li>You can remove any follower, or stop sharing with everyone, at any time. A follower can stop following at any time. Either way, that follower&rsquo;s data is deleted from the relay.</li>
         <li>You can turn off the closed-app relay at any time, which deletes everything it stores.</li>
       </ul>
 
       <h3>10.2 European Economic Area (GDPR)</h3>
-      <p>If you are located in the EEA, the United Kingdom, or Switzerland, the <strong>General Data Protection Regulation (GDPR)</strong> and equivalent local laws grant you rights of access, rectification, erasure, restriction of processing, data portability, objection, and withdrawal of consent. <strong>Unless you turn on the closed-app relay, we do not collect, store, or process any personal data, so there is no data for us to provide, correct, restrict, delete, port, or cease processing.</strong> If you turn on the relay, we process the data listed in Section 5.2, including health data, only because you asked us to and with the explicit consent you give when you confirm in the App, and only to send your alerts. You can withdraw that consent at any time by turning the relay off, which deletes the data. For any other request about relay data, contact us (Section 36). All other rights are in your own hands: delete the App, disconnect a CGM source, revoke HealthKit access, or stop Follower Sharing. If you believe we hold data about you in error, please contact us and we will investigate promptly.</p>
+      <p>If you are located in the EEA, the United Kingdom, or Switzerland, the <strong>General Data Protection Regulation (GDPR)</strong> and equivalent local laws grant you rights of access, rectification, erasure, restriction of processing, data portability, objection, and withdrawal of consent. <strong>Unless you turn on the closed-app relay, we do not collect, store, or process any personal data, so there is no data for us to provide, correct, restrict, delete, port, or cease processing.</strong> If you turn on the relay, we process the data listed in Section 5.2, including health data, only because you asked us to and with the explicit consent you give when you confirm in the App, and only to send your alerts. You can withdraw that consent at any time by turning the relay off, which deletes the data. For any other request about relay data, contact us (Section 36). All other rights are in your own hands: delete the App, disconnect a CGM source, revoke HealthKit access, or stop Share with Family. If you believe we hold data about you in error, please contact us and we will investigate promptly.</p>
       <p><strong>Data controller:</strong> Approve The Move (contact details in Section 36).</p>
 
       <h3>10.3 California (CCPA / CPRA)</h3>
-      <p>If you are a California resident, the <strong>CCPA</strong> as amended by the <strong>CPRA</strong> grants you rights to know, delete, correct, opt out of sale or sharing, and non-discrimination. <strong>We do not sell or share personal information, and unless you turn on the closed-app relay, we do not collect it.</strong> The relay uses what it stores (Section 5.2) only to send your alerts. We have not sold or shared personal information of any consumer in the preceding 12 months, nor do we intend to do so. "Do Not Track" signals and Global Privacy Control (GPC) are respected by default, as the App does not track users in any capacity.</p>
+      <p>If you are a California resident, the <strong>CCPA</strong> as amended by the <strong>CPRA</strong> grants you rights to know, delete, correct, opt out of sale or sharing, and non-discrimination. <strong>We do not sell or share personal information, and unless you turn on the closed-app relay, we do not collect it.</strong> The relay uses what it stores (Sections 5.1 and 5.2) only to send your alerts. We have not sold or shared personal information of any consumer in the preceding 12 months, nor do we intend to do so. "Do Not Track" signals and Global Privacy Control (GPC) are respected by default, as the App does not track users in any capacity.</p>
 
       <h3>10.4 Qatar &amp; Middle East</h3>
-      <p>If you are located in Qatar or other Gulf Cooperation Council (GCC) states, we comply with applicable data protection laws, including Qatar's Law No. 13 of 2016 on Personal Data Privacy. Apart from the optional closed-app relay (Section 5.2), we do not collect personal data.</p>
+      <p>If you are located in Qatar or other Gulf Cooperation Council (GCC) states, we comply with applicable data protection laws, including Qatar's Law No. 13 of 2016 on Personal Data Privacy. Apart from the optional closed-app relay and Share with Family (Sections 5.1 and 5.2), we do not collect personal data.</p>
 
       <h3>10.5 Other Jurisdictions</h3>
       <p>Regardless of your location, the same principle applies: unless you turn on the closed-app relay, we do not collect personal data, so there is no data held by us to exercise rights over. Turning the relay off deletes what it holds. If your local laws grant you additional privacy rights, please contact us and we will cooperate fully.</p>
@@ -181,9 +205,9 @@
       <ul>
         <li><strong>Keychain-protected credentials</strong> &mdash; CGM sign-in credentials are stored in the iOS Keychain, Apple's encrypted credential storage, and transmitted only to your CGM provider's own service, and to the closed-app relay if you turn it on, over encrypted (TLS) connections.</li>
         <li><strong>Sandboxed storage</strong> &mdash; On-device data is stored within the App's iOS sandbox, isolated from other apps and protected by the operating system.</li>
-        <li><strong>Little on our server to breach</strong> &mdash; Without the closed-app relay, no server of ours holds your data. With it, the relay holds only what Section 5.2 lists, with your CGM sign-in encrypted (AES-256-GCM), and keeps no request logs.</li>
+        <li><strong>Little on our server to breach</strong> &mdash; Without the closed-app relay, no server of ours holds your data. With it, the relay holds only what Sections 5.1 and 5.2 list, with your CGM sign-in encrypted (AES-256-GCM), and keeps no request logs.</li>
       </ul>
-      <p>Honesty requires us to add: <strong>no method of electronic storage or transmission is 100% secure.</strong> The security of your CGM provider's cloud service, Apple's CloudKit, Cloudflare's infrastructure (if you use the closed-app relay), your Apple ID, and your device itself is outside our control. To the maximum extent permitted by applicable law, we are not liable for security incidents arising from circumstances beyond our reasonable control, including breaches of third-party services or of your own device or accounts.</p>
+      <p>Honesty requires us to add: <strong>no method of electronic storage or transmission is 100% secure.</strong> The security of your CGM provider's cloud service, Cloudflare's infrastructure (if you use the closed-app relay), your Apple ID, and your device itself is outside our control. To the maximum extent permitted by applicable law, we are not liable for security incidents arising from circumstances beyond our reasonable control, including breaches of third-party services or of your own device or accounts.</p>
 
       <!-- ======================================================== -->
       <!--                  PART II: TERMS OF USE                   -->
@@ -255,9 +279,9 @@
       <p>GlucoRelay connects to CGM manufacturers' cloud services (and, if you configure one, your own Nightscout server) using <strong>your own credentials, at your own direction and at your own risk</strong>. You represent that you are authorized to use those credentials and that your use of each service complies with that service's own terms. If you turn on the closed-app relay, it uses those credentials on your behalf, from Cloudflare's network, only to read your readings; a service may refuse or limit connections from that network. Those services may change, restrict, rate-limit, or break their interfaces at any time without notice to us or to you, and the App's connection to them may stop working as a result. We may, but are not obligated to, update the App to restore compatibility.</p>
       <p><strong>GlucoRelay is an independent app. It is NOT affiliated with, endorsed by, or sponsored by Dexcom, Abbott, Medtronic, Medtrum, Nightscout, or any CGM manufacturer or service.</strong> Dexcom, FreeStyle Libre, LibreLinkUp, CareLink, EasyView, and all other product and company names are trademarks of their respective owners, used here only to identify the services the App can read from.</p>
 
-      <!-- 21. Follower Sharing Terms -->
-      <h2>21. Follower Sharing Terms</h2>
-      <p>Follower Sharing is an optional feature that you, and only you, initiate &mdash; at your own discretion and at your own risk. You are responsible for deciding whom to give your share code to and for keeping it secret. Followers' displays are secondary displays too: they are subject to the same best-effort limitations described in Sections 13 and 14, and a follower must never rely on shared readings for treatment decisions or safety alerts. If you allow someone to follow readings, you should make sure they understand these limitations.</p>
+      <!-- 21. Share with Family Terms -->
+      <h2>21. Share with Family Terms</h2>
+      <p>Share with Family is an optional feature that you, and only you, initiate &mdash; at your own discretion and at your own risk. You are responsible for deciding whom to invite and for keeping each invite link private until it is used; anyone who opens an unused link can follow you, and you can remove them at any time. Followers' displays are secondary displays too: they are subject to the same best-effort limitations described in Sections 13 and 14, and a follower must never rely on shared readings for treatment decisions or safety alerts. If you allow someone to follow readings, you should make sure they understand these limitations.</p>
 
       <!-- 22. Beta Software (TestFlight) -->
       <h2>22. Beta Software (TestFlight)</h2>
@@ -277,7 +301,7 @@
         <li>Any warranty that the App will be uninterrupted, timely, error-free, secure, or free of viruses or other harmful components.</li>
         <li>Any warranty regarding the accuracy, timeliness, reliability, or completeness of glucose readings, trends, device status, or any other data displayed by the App.</li>
         <li>Any warranty that notifications or alerts will be delivered at all, or delivered on time (see Section 14).</li>
-        <li>Any warranty that third-party CGM services, Nightscout servers, CloudKit, or Apple platform services will remain available or compatible.</li>
+        <li>Any warranty that third-party CGM services, Nightscout servers, Cloudflare, or Apple platform services will remain available or compatible.</li>
       </ul>
       <p>No oral or written information or advice given by us or on our behalf creates any warranty. Some jurisdictions do not allow the exclusion of certain warranties, so some of the above exclusions may not apply to you; in that case, any non-excludable warranties are limited to the minimum scope and duration permitted by applicable law.</p>
 
@@ -290,7 +314,7 @@
         <li>Personal injury or health consequences, to the extent such exclusion is permitted by applicable law, arising from reliance on the App contrary to Sections 13&ndash;17;</li>
         <li>Damages arising from your use of or inability to use the App;</li>
         <li>Damages arising from delayed, missing, or inaccurate readings, alerts, or notifications;</li>
-        <li>Damages arising from the acts, omissions, outages, or changes of any third-party service (including CGM providers, Nightscout servers, CloudKit, and Apple platform services);</li>
+        <li>Damages arising from the acts, omissions, outages, or changes of any third-party service (including CGM providers, Nightscout servers, Cloudflare, and Apple platform services);</li>
         <li>Damages arising from treatment or health decisions made based on data displayed by the App;</li>
         <li>Any other damages arising out of or in connection with these terms or the App;</li>
       </ul>
@@ -311,7 +335,7 @@
 
       <!-- 27. Force Majeure -->
       <h2>27. Force Majeure</h2>
-      <p>To the maximum extent permitted by applicable law, we shall not be liable for any failure or delay in the App's operation caused by events beyond our reasonable control, including but not limited to: outages, changes, or discontinuation of third-party APIs or cloud services (including CGM providers' services and Apple's CloudKit); Apple platform or iOS restrictions and changes; network or internet failures; power failures; acts of God; natural disasters; epidemics; war; civil unrest; labor disputes; or governmental actions.</p>
+      <p>To the maximum extent permitted by applicable law, we shall not be liable for any failure or delay in the App's operation caused by events beyond our reasonable control, including but not limited to: outages, changes, or discontinuation of third-party APIs or cloud services (including CGM providers' services, Cloudflare, and Apple Push Notification service); Apple platform or iOS restrictions and changes; network or internet failures; power failures; acts of God; natural disasters; epidemics; war; civil unrest; labor disputes; or governmental actions.</p>
 
       <!-- 28. Governing Law &amp; Dispute Resolution -->
       <h2>28. Governing Law &amp; Dispute Resolution</h2>
@@ -376,7 +400,7 @@
       </ul>
       <p>We commit to responding to all privacy-related inquiries within <strong>30 days</strong> of receipt. For GDPR-related requests, we will respond within the legally required timeframe of one calendar month.</p>
 
-      <p class="legal-meta">Document version 3.3 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 6, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
+      <p class="legal-meta">Document version 3.4 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 6, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
     </div>
   </div>
 
