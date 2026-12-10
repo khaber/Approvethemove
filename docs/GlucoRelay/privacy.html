@@ -73,7 +73,7 @@
   <div class="container">
     <div class="privacy-content">
       <h1>GlucoRelay &mdash; Privacy Policy &amp; Terms of Use</h1>
-      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 8, 2026</p>
+      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 10, 2026</p>
 
       <p class="lead">This document contains both the <strong>Privacy Policy</strong> and the <strong>Terms of Use</strong> for GlucoRelay. Please read both sections carefully before using the App. Above all, please read the Medical Disclaimer in Part II: <strong>GlucoRelay is not a medical device and must never replace your primary CGM app, receiver, or blood glucose meter.</strong></p>
 
@@ -127,7 +127,7 @@
       <ul>
         <li>a fingerprint of a random secret their iPhone created (never the secret itself), the private label you gave them, when they started following, and when their app last checked in;</li>
         <li>their iPhone&rsquo;s push addresses (notification, Live Activity, and widget tokens) and the App&rsquo;s version;</li>
-        <li>their own alert settings and ranges, glucose unit, and time zone;</li>
+        <li>their own alert settings and ranges, glucose unit, and time zone, and the state of their open alerts (as for yours, Section 5.2);</li>
         <li>whether their notifications, time-sensitive alerts, critical alerts, and Live Activities are allowed;</li>
         <li>whether you share your pump status with them (off unless you turn it on for that person; only you can change it).</li>
       </ul>
@@ -148,11 +148,11 @@
       <ul>
         <li>your CGM sign-in (username and password, or Nightscout address and token), encrypted with AES-256-GCM. Medtronic CareLink allows only one sign-in per care partner account, so while the relay is on for CareLink it holds GlucoRelay&rsquo;s only CareLink sign-in: either this iPhone&rsquo;s own sign-in moved there, or one you make for it. That sign-in is a renewable CareLink token (never your password) plus your CareLink region; the relay keeps it encrypted and renews it with Medtronic as needed. The App deletes its own copy as soon as the relay has accepted it (until then it keeps reading CareLink with it, without renewing it), and then shows your CareLink readings and pump status from the relay;</li>
         <li>for CareLink, not encrypted: when that sign-in was made and last renewed, whether it was made for the relay or moved from this iPhone, and a short fingerprint of it (the first 8 characters of a SHA-256 hash, which can&rsquo;t be turned back into the sign-in). While the relay holds your CareLink sign-in it also keeps your newest pump status (the same fields as in Section 5.1, replaced at every check and kept at most 3 hours) so the App can show it;</li>
-        <li>your alert settings, glucose unit, time zone, and the name you set for alerts;</li>
+        <li>your alert settings, glucose unit, time zone, and the name you set for alerts, and the state of your open alerts (which alerts are open, when each was sent and whether Apple accepted it, and when you acknowledged or snoozed it), so it neither repeats nor misses one;</li>
         <li>this iPhone&rsquo;s push addresses (its notification and Live Activity tokens) and the App&rsquo;s version;</li>
         <li>your last 3 hours of glucose readings, which it needs to work out alerts. Older readings are deleted.</li>
       </ul>
-      <p>The relay keeps no request logs and uses this data only to send your alerts. Turning the setting off deletes everything from the relay immediately. For CareLink, the App first takes its CareLink sign-in back from the relay, so you don&rsquo;t have to sign in again, and then deletes everything; if the relay can&rsquo;t be reached, it keeps working as before until the App reaches it. A CareLink sign-in that was handed back but never deleted is wiped from the relay within 24 hours. If the App hasn&rsquo;t contacted the relay for 90 days, everything is deleted automatically (you get one reminder a week before).</p>
+      <p>The relay keeps no request logs and uses this data only to send your alerts and, while it holds your only CareLink sign-in, to fetch CareLink&rsquo;s last 24 hours of readings for the App when the App asks (passed straight to the App, never stored). Turning the setting off deletes everything from the relay immediately. For CareLink, the App first takes its CareLink sign-in back from the relay, so you don&rsquo;t have to sign in again, and then deletes everything; if the relay can&rsquo;t be reached, it keeps working as before until the App reaches it. A CareLink sign-in that was handed back but never deleted is wiped from the relay within 24 hours. If the App hasn&rsquo;t contacted the relay for 90 days, everything is deleted automatically (you get one reminder a week before).</p>
 
       <!-- 6. Data We Do NOT Collect -->
       <h2>6. Data We Do NOT Collect</h2>
@@ -162,7 +162,7 @@
         <li>No telemetry</li>
         <li>No data sold or shared with third parties (your CGM sign-in goes only to your own CGM provider, and to our relay if you turn it on; see Sections 4 and 5.2)</li>
       </ul>
-      <p><strong>We do not sell, rent, or trade any personal information.</strong> Unless you turn on the closed-app relay, there is no personal data in our hands at all. If you do, the relay holds only what Sections 5.1 and 5.2 list, uses it only to send your alerts and your followers&rsquo; alerts, and deletes it when you turn the relay off.</p>
+      <p><strong>We do not sell, rent, or trade any personal information.</strong> Unless you turn on the closed-app relay, there is no personal data in our hands at all. If you do, the relay holds only what Sections 5.1 and 5.2 list, uses it only to send your alerts and your followers&rsquo; alerts (and, for CareLink, to pass CareLink&rsquo;s last 24 hours of readings to your App), and deletes it when you turn the relay off.</p>
 
       <!-- 7. Third-Party Services -->
       <h2>7. Third-Party Services</h2>
@@ -190,11 +190,11 @@
       </ul>
 
       <h3>10.2 European Economic Area (GDPR)</h3>
-      <p>If you are located in the EEA, the United Kingdom, or Switzerland, the <strong>General Data Protection Regulation (GDPR)</strong> and equivalent local laws grant you rights of access, rectification, erasure, restriction of processing, data portability, objection, and withdrawal of consent. <strong>Unless you turn on the closed-app relay, we do not collect, store, or process any personal data, so there is no data for us to provide, correct, restrict, delete, port, or cease processing.</strong> If you turn on the relay, we process the data listed in Section 5.2, including health data, only because you asked us to and with the explicit consent you give when you confirm in the App, and only to send your alerts. You can withdraw that consent at any time by turning the relay off, which deletes the data. For any other request about relay data, contact us (Section 36). All other rights are in your own hands: delete the App, disconnect a CGM source, revoke HealthKit access, or stop Share with Family. If you believe we hold data about you in error, please contact us and we will investigate promptly.</p>
+      <p>If you are located in the EEA, the United Kingdom, or Switzerland, the <strong>General Data Protection Regulation (GDPR)</strong> and equivalent local laws grant you rights of access, rectification, erasure, restriction of processing, data portability, objection, and withdrawal of consent. <strong>Unless you turn on the closed-app relay, we do not collect, store, or process any personal data, so there is no data for us to provide, correct, restrict, delete, port, or cease processing.</strong> If you turn on the relay, we process the data listed in Section 5.2, including health data, only because you asked us to and with the explicit consent you give when you confirm in the App, and only to send your alerts (and, for CareLink, to pass CareLink&rsquo;s last 24 hours of readings to your App). You can withdraw that consent at any time by turning the relay off, which deletes the data. For any other request about relay data, contact us (Section 36). All other rights are in your own hands: delete the App, disconnect a CGM source, revoke HealthKit access, or stop Share with Family. If you believe we hold data about you in error, please contact us and we will investigate promptly.</p>
       <p><strong>Data controller:</strong> Approve The Move (contact details in Section 36).</p>
 
       <h3>10.3 California (CCPA / CPRA)</h3>
-      <p>If you are a California resident, the <strong>CCPA</strong> as amended by the <strong>CPRA</strong> grants you rights to know, delete, correct, opt out of sale or sharing, and non-discrimination. <strong>We do not sell or share personal information, and unless you turn on the closed-app relay, we do not collect it.</strong> The relay uses what it stores (Sections 5.1 and 5.2) only to send your alerts. We have not sold or shared personal information of any consumer in the preceding 12 months, nor do we intend to do so. "Do Not Track" signals and Global Privacy Control (GPC) are respected by default, as the App does not track users in any capacity.</p>
+      <p>If you are a California resident, the <strong>CCPA</strong> as amended by the <strong>CPRA</strong> grants you rights to know, delete, correct, opt out of sale or sharing, and non-discrimination. <strong>We do not sell or share personal information, and unless you turn on the closed-app relay, we do not collect it.</strong> The relay uses what it stores (Sections 5.1 and 5.2) only to send your alerts (and, for CareLink, to pass CareLink&rsquo;s last 24 hours of readings to your App). We have not sold or shared personal information of any consumer in the preceding 12 months, nor do we intend to do so. "Do Not Track" signals and Global Privacy Control (GPC) are respected by default, as the App does not track users in any capacity.</p>
 
       <h3>10.4 Qatar &amp; Middle East</h3>
       <p>If you are located in Qatar or other Gulf Cooperation Council (GCC) states, we comply with applicable data protection laws, including Qatar's Law No. 13 of 2016 on Personal Data Privacy. Apart from the optional closed-app relay and Share with Family (Sections 5.1 and 5.2), we do not collect personal data.</p>
@@ -403,7 +403,7 @@
       </ul>
       <p>We commit to responding to all privacy-related inquiries within <strong>30 days</strong> of receipt. For GDPR-related requests, we will respond within the legally required timeframe of one calendar month.</p>
 
-      <p class="legal-meta">Document version 3.6 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 8, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
+      <p class="legal-meta">Document version 3.7 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 10, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
     </div>
   </div>
 
