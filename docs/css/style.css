@@ -2084,7 +2084,7 @@ main { view-transition-name: page-content; }
   .app-hero { min-height: auto; padding-block: calc(var(--header-height) + 68px) 78px; text-align: center; }
   .app-hero .container { display: flex; flex-direction: column; }
   .app-icon-large { width: 138px; height: 138px; margin-bottom: 30px; border-radius: 32px; transform: rotate(-2deg); }
-  .app-hero h1 { margin-bottom: 18px; font-size: clamp(3.2rem, 15vw, 5.2rem); }
+  .app-hero h1 { align-self: center; margin-bottom: 18px; font-size: clamp(3.2rem, 15vw, 5.2rem); }
   .app-hero .subtitle { font-size: 1rem; }
   .app-badges { justify-content: center; }
   .founder-note { width: 100%; margin-top: 28px; text-align: left; }
