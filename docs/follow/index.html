@@ -7,7 +7,7 @@
      This page loads nothing from other sites (no fonts, analytics or embeds),
      sends no Referer, and the CSP below blocks every network request a script
      could make. The only place the secret is written is the button's href. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1KYG1BmAYdjWtnYcJlUqtNU6HWxk2vR1rmyr/DhMc+Y=' 'sha256-GngpdAlZCNo4f/DE9LIEOTOg6Ge8OB1uUiZsICcgy38='; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1KYG1BmAYdjWtnYcJlUqtNU6HWxk2vR1rmyr/DhMc+Y=' 'sha256-GngpdAlZCNo4f/DE9LIEOTOg6Ge8OB1uUiZsICcgy38='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Follow Glucose Readings — GlucoRelay | Approve The Move</title>
@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/css/style.css?v=20260827">
+<link rel="stylesheet" href="/css/style.css?v=20261222">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Approve The Move">
 <meta property="og:title" content="Follow glucose readings in GlucoRelay">
@@ -102,6 +102,6 @@
   </footer>
 
   <script>(function(){"use strict";function render(){var s=window.location.hash.slice(1),ok=/^[A-Za-z0-9_-]{16,512}$/.test(s),b=document.getElementById("open-in-app");document.getElementById("invite-valid").hidden=!ok;document.getElementById("invite-invalid").hidden=ok;b.setAttribute("href",ok?"glucorelay://follow#"+s:"/GlucoRelay/");}render();window.addEventListener("hashchange",render);})();</script>
-  <script src="/js/main.js?v=20260827" defer></script>
+  <script src="/js/main.js?v=20261222" defer></script>
 </body>
 </html>

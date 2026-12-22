@@ -1,0 +1,16 @@
+{
+  "name": "approvethemove-site-checks",
+  "private": true,
+  "type": "module",
+  "description": "Checks for approvethemove.com. Nothing here is served: the site is the static docs/ folder.",
+  "scripts": {
+    "csp": "node tools/csp.mjs --write",
+    "check": "node tools/csp.mjs && node tools/assets.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

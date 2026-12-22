@@ -22,7 +22,8 @@ docs/
 ├── robots.txt                # Crawler rules
 ├── CNAME                     # Custom domain (approvethemove.com)
 ├── .nojekyll                 # Disable Jekyll processing
-├── css/style.css             # All styles (no render-blocking @import)
+├── css/style.css             # All styles (no @import)
+├── fonts/                    # Self-hosted webfonts + their OFL licences
 ├── js/main.js                # Progressive enhancement only
 ├── icons/                    # apple-touch-icon + maskable PWA icons
 ├── images/                   # App icons, screenshots, hero/ rotator webp
@@ -30,6 +31,10 @@ docs/
 ├── now/                      # "What I'm building now" page
 └── privacy/                  # Privacy policy hub
 ```
+
+Outside `docs/`, and never served: `tools/` and `tests/` (checks),
+`assets-license-manifest.json` (who owns each font and image) and
+`package.json` (test packages only).
 
 Every page is self-contained static HTML. Shared chrome (head, header,
 nav, footer, scripts) is intentionally duplicated per file because there
@@ -62,6 +67,27 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Checks
+
+CI runs these on every pull request and on `main`:
+
+```bash
+npm ci          # once
+npm run check   # CSP hashes + asset licence manifest
+npm test        # accessibility, contrast, privacy and motion tests
+```
+
+- **Edited an inline `<script>` or `<style>`, or added a page?** Run
+  `npm run csp`. Each page's Content-Security-Policy lists a hash of its
+  inline code, and the browser blocks anything that doesn't match. Inline
+  `style="…"` and `onclick="…"` attributes are blocked too.
+- **Added or removed a font or image?** Update
+  `assets-license-manifest.json`. An unlisted file, or one with
+  `commercial_web_use_confirmed: false`, fails the build.
+- **Never add a third-party script, font, embed or pixel.** The site loads
+  nothing from other hosts, which is why it needs no consent banner. The
+  tests fail on any outside request, cookie or new storage key.
+
 ## Regenerating assets
 
 `og-image.png` and the PWA/Apple icons under `docs/icons/` are generated
@@ -72,7 +98,7 @@ brand mark or social card changes.
 ## Cache busting (important)
 
 `style.css` and `main.js` are referenced with a version query, e.g.
-`/css/style.css?v=20260715b`. GitHub Pages serves these files with a
+`/css/style.css?v=20261222`. GitHub Pages serves these files with a
 ~10‑minute CDN/browser cache and the filename never changes, so a
 returning visitor can otherwise load **new HTML against an old cached
 stylesheet** (broken layout) during a deploy.
@@ -83,7 +109,7 @@ One command:
 
 ```bash
 cd docs && grep -rl '?v=' --include='*.html' . | \
-  xargs sed -i 's/?v=20260715b/?v=NEWDATE/g'
+  xargs sed -i 's/?v=20261222/?v=NEWDATE/g'
 ```
 
 ## Notes

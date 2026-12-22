@@ -5,6 +5,8 @@
 
   var root = document.documentElement;
   var THEME_KEY = 'atm-theme';
+  var MOTION_KEY = 'atm-motion';
+  var motionPaused = false;
   var reducedMotion =
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,6 +78,59 @@
         syncThemeColor(next);
       });
     });
+  }
+
+  /* One pause/play state for everything that moves by itself. Visitors who ask
+     for reduced motion get no movement at all, so they get no button either. */
+  function initMotionToggle() {
+    if (reducedMotion) return;
+
+    var buttons = [];
+    var icons = {
+      pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+      play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>'
+    };
+
+    try {
+      motionPaused = localStorage.getItem(MOTION_KEY) === 'paused';
+    } catch (error) {
+      /* Storage can be unavailable in strict privacy modes. */
+    }
+
+    function sync() {
+      var label = motionPaused ? 'Play animations' : 'Pause animations';
+      root.classList.toggle('motion-paused', motionPaused);
+      buttons.forEach(function (item) {
+        item.button.innerHTML = motionPaused ? icons.play : icons.pause;
+        if (item.compact) {
+          item.button.setAttribute('aria-label', label);
+        } else {
+          item.button.appendChild(document.createTextNode(label));
+        }
+      });
+    }
+
+    function addButton(parent, compact) {
+      if (!parent) return;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'motion-toggle';
+      button.addEventListener('click', function () {
+        motionPaused = !motionPaused;
+        try {
+          localStorage.setItem(MOTION_KEY, motionPaused ? 'paused' : 'playing');
+        } catch (error) {
+          /* The choice still applies to this page. */
+        }
+        sync();
+      });
+      parent.appendChild(button);
+      buttons.push({ button: button, compact: compact });
+    }
+
+    addButton(document.querySelector('[data-rotator-controls]'), true);
+    addButton(document.querySelector('.footer .container'), false);
+    sync();
   }
 
   function initNav() {
@@ -234,7 +289,7 @@
     }
 
     function paused() {
-      return pointerInside || chipFocused || document.hidden;
+      return motionPaused || pointerInside || chipFocused || document.hidden;
     }
 
     function show(nextIndex) {
@@ -369,6 +424,7 @@
 
   function init() {
     initTheme();
+    initMotionToggle();
     initNav();
     initScrollUI();
     initAmbientPointer();

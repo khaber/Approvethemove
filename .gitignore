@@ -31,3 +31,8 @@ AGENTS.md
 QatariJoker_backup_*
 QatariJoker_post_ML_scaffolding_*
 QatariJoker_pre_scaffolding_*
+
+# Site checks (tests/, tools/): installed packages and test output
+node_modules/
+/test-results/
+/playwright-report/
