@@ -144,9 +144,10 @@
       <ul>
         <li><strong>Encryption:</strong> the group's records are encrypted on your device with a key that exists only in the invite link (the part after the <code>#</code>) and on the devices of the people in the group (and, for those who turn on iCloud Sync, in their own iCloud along with the group).</li>
         <li><strong>Where the data goes:</strong> the encrypted records are stored on <strong>Approve The Move's relay server</strong>, which runs on Cloudflare. The relay can't read names, amounts or anything else in them.</li>
-        <li><strong>What the relay stores:</strong> only an opaque group id, opaque record ids, the encrypted records, and timestamps. No IP addresses, names or accounts are stored by us. Like any network provider, Cloudflare sees the IP address of each connection in order to deliver it.</li>
+        <li><strong>What the relay stores:</strong> only an opaque group id, opaque record ids, the encrypted records, the time the group was last used, how many records and changes it has and their total size, and fingerprints (SHA-256 hashes) of two random keys: one that lets the group&rsquo;s members in, and one that lets the person who manages it end it. No IP addresses, names or accounts are stored by us. Like any network provider, Cloudflare sees the IP address of each connection in order to deliver it.</li>
         <li><strong>Who can see it:</strong> anyone with the link can see and edit the group, so share it only with people you trust.</li>
-        <li><strong>Stopping and deleting:</strong> the person who shared the group can stop sharing at any time from the device they shared it from, which deletes the group from the relay; everyone else keeps their copy, which no longer updates. Deleting a shared group on your device only removes it from that device: the group carries on for everyone else, and if you were the person who shared it, the first other member's app takes over managing it. The person who manages a group can also choose to delete it for everyone: everyone keeps their own copy, which no longer updates, and the relay keeps the encrypted records for 30 days so the deletion can be undone, then deletes them. A group is also deleted from the relay after 400 days without use.</li>
+        <li><strong>Stopping and deleting:</strong> the person who shared the group can stop sharing at any time from the device they shared it from, which deletes the group from the relay; everyone else keeps their copy, which no longer updates. Deleting a shared group on your device only removes it from that device: the group carries on for everyone else, and if you were the person who shared it, the first other member's app takes over managing it. The person who manages a group can also choose to delete it for everyone: everyone keeps their own copy, which no longer updates, and the relay keeps the encrypted records for 30 days so the deletion can be undone, then deletes them. A group&rsquo;s records are also deleted from the relay after 400 days without use.</li>
+        <li><strong>What stays after that:</strong> the opaque group id and the fact that the group ended, so the id is never used again. After 400 days without use, the two fingerprints stay as well, so that only the person who managed the group can bring it back. Cloudflare keeps a restore history of the relay&rsquo;s database for up to 30 days, so deleted records can exist there, still encrypted, for that long.</li>
       </ul>
       <h3>3.5 ATM Split for Android</h3>
       <p>The Android app follows this policy with these differences, because it uses Android's own systems instead of Apple's:</p>
@@ -325,9 +326,9 @@
           <td>Until you delete the group in the App or remove ATM Split's data from iCloud in your device's Settings</td>
         </tr>
         <tr>
-          <td>Shared groups: an opaque group id, opaque record ids, the encrypted records, and timestamps</td>
+          <td>Shared groups: an opaque group id, opaque record ids, the encrypted records, and the other details listed in Section 3.4</td>
           <td>Approve The Move's relay server (runs on Cloudflare)</td>
-          <td>Until the person managing the group stops sharing it, 30 days after they delete it for everyone (unless undone), or after 400 days without use</td>
+          <td>Until the person managing the group stops sharing it, 30 days after they delete it for everyone (unless undone), or after 400 days without use; then up to 30 days more, encrypted, in Cloudflare&rsquo;s restore history. The opaque group id stays (Section 3.4)</td>
         </tr>
         <tr>
           <td>User preferences (theme, accent color, haptics, display mode, iCloud Sync on/off), the optional payment details you type in Settings, and the list of archived groups</td>
