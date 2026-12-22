@@ -98,7 +98,7 @@ brand mark or social card changes.
 ## Cache busting (important)
 
 `style.css` and `main.js` are referenced with a version query, e.g.
-`/css/style.css?v=20261222`. GitHub Pages serves these files with a
+`/css/style.css?v=20261222b`. GitHub Pages serves these files with a
 ~10‑minute CDN/browser cache and the filename never changes, so a
 returning visitor can otherwise load **new HTML against an old cached
 stylesheet** (broken layout) during a deploy.
@@ -109,7 +109,7 @@ One command:
 
 ```bash
 cd docs && grep -rl '?v=' --include='*.html' . | \
-  xargs sed -i 's/?v=20261222/?v=NEWDATE/g'
+  xargs sed -i 's/?v=20261222b/?v=NEWDATE/g'
 ```
 
 ## Notes
