@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { PNG } from 'pngjs';
+import { openEveryAnswer } from './helpers.mjs';
 
 // axe can't judge text over gradients, so it reports most text on the product
 // pages as "undecided". This measures those pages from the rendered pixels.
@@ -29,8 +30,16 @@ for (const colorScheme of ['dark', 'light']) {
     for (const url of PAGES) {
       test(`${url} text meets AA on its real background`, async ({ page }) => {
         await page.goto(url, { waitUntil: 'load' });
-        const texts = await page.evaluate(() => {
-          document.querySelectorAll('details').forEach((item) => { item.open = true; });
+        await page.evaluate(openEveryAnswer);
+        await page.evaluate(() => {
+          document.querySelectorAll('img[loading=lazy]').forEach((image) => { image.loading = 'eager'; });
+        });
+        // Make the window as tall as the page before measuring. A full-page
+        // screenshot resizes it afterwards, which moves the text it measured.
+        const height = await page.evaluate(() => document.documentElement.scrollHeight);
+        await page.setViewportSize({ width: 1280, height });
+        await page.waitForLoadState('networkidle');
+        const measure = () => page.evaluate(() => {
           const found = [];
           const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
           while (walker.nextNode()) {
@@ -58,22 +67,30 @@ for (const colorScheme of ['dark', 'light']) {
           }
           return found;
         });
-        await page.addStyleTag({
+        const texts = await measure();
+        const style = await page.addStyleTag({
           content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; backdrop-filter: none !important; } .hero h1 .accent { background: none !important; filter: none !important; }',
         });
-        const image = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled' }));
+        const image = PNG.sync.read(await page.screenshot({ animations: 'disabled' }));
+        await style.evaluate((item) => item.remove());
+        const places = (items) => items.map(({ text, x, y }) => `${text} ${Math.round(x)},${Math.round(y)}`);
+        expect(places(await measure()), 'nothing moved while measuring').toEqual(places(texts));
 
         const low = [];
         for (const item of texts) {
-          let worst = 21;
-          for (let across = 0; across <= 8; across += 1) {
-            for (let down = 0; down <= 3; down += 1) {
-              const x = Math.min(image.width - 1, Math.max(0, Math.round(item.x + (item.width * across) / 8)));
-              const y = Math.min(image.height - 1, Math.max(0, Math.round(item.y + (item.height * down) / 3)));
-              const at = (y * image.width + x) * 4;
-              const behind = [...image.data.subarray(at, at + 3)];
-              worst = Math.min(worst, ratio(item.color.map((value, index) => value * item.opacity + behind[index] * (1 - item.opacity)), behind));
+          // Every pixel, not a sample: a one-pixel line crossing the text counts.
+          const backgrounds = new Set();
+          const right = Math.min(image.width, Math.floor(item.x + item.width));
+          const bottom = Math.min(image.height, Math.floor(item.y + item.height));
+          for (let y = Math.max(0, Math.ceil(item.y)); y < bottom; y += 1) {
+            for (let x = Math.max(0, Math.ceil(item.x)); x < right; x += 1) {
+              backgrounds.add(image.data.readUIntBE((y * image.width + x) * 4, 3));
             }
+          }
+          let worst = 21;
+          for (const packed of backgrounds) {
+            const behind = [packed >> 16, (packed >> 8) & 255, packed & 255];
+            worst = Math.min(worst, ratio(item.color.map((value, index) => value * item.opacity + behind[index] * (1 - item.opacity)), behind));
           }
           if (worst < item.needed) low.push(`${worst.toFixed(2)} of ${item.needed}: ${item.text}`);
         }

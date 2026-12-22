@@ -1286,6 +1286,7 @@ section { padding-block: clamp(72px, 8vw, 112px); }
 .app-hero::after {
   content: '';
   position: absolute;
+  z-index: -1;
   right: max(-10vw, -120px);
   bottom: 7%;
   width: min(44vw, 560px);

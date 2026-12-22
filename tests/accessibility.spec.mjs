@@ -1,10 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { pages } from '../tools/site.mjs';
+import { openEveryAnswer } from './helpers.mjs';
 
 const open = async (page, url) => {
   await page.goto(url, { waitUntil: 'load' });
-  await page.evaluate(() => document.querySelectorAll('details').forEach((item) => { item.open = true; }));
+  await page.evaluate(openEveryAnswer);
 };
 
 for (const colorScheme of ['dark', 'light']) {
