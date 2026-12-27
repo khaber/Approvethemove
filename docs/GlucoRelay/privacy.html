@@ -69,7 +69,7 @@
   <div class="container">
     <div class="privacy-content">
       <h1>GlucoRelay &mdash; Privacy Policy &amp; Terms of Use</h1>
-      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 22, 2026</p>
+      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 27, 2026</p>
 
       <p class="lead">This document contains both the <strong>Privacy Policy</strong> and the <strong>Terms of Use</strong> for GlucoRelay. Please read both sections carefully before using the App. Above all, please read the Medical Disclaimer in Part II: <strong>GlucoRelay is not a medical device and must never replace your primary CGM app, receiver, or blood glucose meter.</strong></p>
 
@@ -117,7 +117,7 @@
         <li>the name your followers see (you choose it);</li>
         <li>a keyed fingerprint of the CGM account you share (never your password). If you sign in to a different account, your followers are disconnected rather than shown someone else&rsquo;s readings;</li>
         <li>pending invites: a fingerprint of each invite, the private label you gave it, whether it shares your pump status, and when it expires. A cancelled invite is deleted at once. When an invite is used, its label moves to that follower; the rest is deleted 24 hours after you created the invite;</li>
-        <li>only while at least one follower can see your pump status, or while the relay holds your CareLink sign-in (Section 5.2) (Medtronic CareLink only): your newest pump status &mdash; active insulin, reservoir, pump battery, sensor time and sensor status, Auto Mode, pump and phone connection, whether the pump is suspended, and the type of the last pump alarm. Never your pump&rsquo;s model or serial number, and never your phone&rsquo;s battery level. It is replaced at every check, kept at most 3 hours, and deleted as soon as no follower can see it and the relay no longer holds your CareLink sign-in.</li>
+        <li>only while at least one follower can see your pump status, or while the relay holds your CareLink sign-in (Section 5.2) (Medtronic CareLink only): your newest pump status &mdash; active insulin, reservoir, pump battery, sensor time and sensor status, Auto Mode, pump and phone connection, whether the pump is suspended, and the type of the last pump alarm. Never your pump&rsquo;s model or serial number, and never your phone&rsquo;s battery level. It is replaced at every check, kept at most 3 hours, and deleted as soon as no follower can see it and the relay no longer holds your CareLink sign-in. Followers who can see your pump status also see your pump clock&rsquo;s time difference (Section 5.2), as a difference only, never a place.</li>
       </ul>
       <p>For each follower, the relay stores:</p>
       <ul>
@@ -144,6 +144,7 @@
       <ul>
         <li>which CGM service you use (not encrypted), and your sign-in for it (username and password, or Nightscout address and token), encrypted with AES-256-GCM. Medtronic CareLink allows only one sign-in per care partner account, so while the relay is on for CareLink it holds GlucoRelay&rsquo;s only CareLink sign-in: either this iPhone&rsquo;s own sign-in moved there, or one you make for it. That sign-in is a renewable CareLink token (never your password) plus your CareLink region; the relay keeps it encrypted and renews it with Medtronic as needed. The App deletes its own copy as soon as the relay has accepted it (until then it keeps reading CareLink with it, without renewing it), and then shows your CareLink readings and pump status from the relay;</li>
         <li>for CareLink, not encrypted: when that sign-in was made and last renewed, whether it was made for the relay or moved from this iPhone, and a short fingerprint of it (the first 8 characters of a SHA-256 hash, which can&rsquo;t be turned back into the sign-in). While the relay holds your CareLink sign-in it also keeps your newest pump status (the same fields as in Section 5.1, replaced at every check and kept at most 3 hours) so the App can show it;</li>
+        <li>for CareLink, not encrypted: when your pump&rsquo;s clock and your phone are in different time zones, the time difference between the pump&rsquo;s clock and UTC (for example &ldquo;GMT&minus;8&rdquo;), when it was found and last confirmed, and the clock times it is being worked out from, so your readings get the right time. It is worked out from the times in your CareLink data, never from your location, and it names no city or place. It is dropped after 48 hours without readings that confirm it;</li>
         <li>your alert settings, glucose unit, time zone, and the name you set for alerts, and the state of your open alerts (which alerts are open, when each was sent and whether Apple accepted it, when you acknowledged or snoozed it, and the glucose values it is about, kept until that alert ends), so it neither repeats nor misses one;</li>
         <li>this iPhone&rsquo;s push addresses (its notification and Live Activity tokens) and the App&rsquo;s version;</li>
         <li>your last 3 hours of glucose readings, which it needs to work out alerts. Older readings are deleted, apart from the values of an open alert (above).</li>
@@ -399,7 +400,7 @@
       </ul>
       <p>We commit to responding to all privacy-related inquiries within <strong>30 days</strong> of receipt. For GDPR-related requests, we will respond within the legally required timeframe of one calendar month.</p>
 
-      <p class="legal-meta">Document version 3.9 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 22, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
+      <p class="legal-meta">Document version 3.10 &nbsp;|&nbsp; Effective August 5, 2026 &nbsp;|&nbsp; Last updated December 27, 2026 &nbsp;|&nbsp; Applies to GlucoRelay v1.0 (including TestFlight beta builds) and all subsequent versions unless superseded.</p>
     </div>
   </div>
 
