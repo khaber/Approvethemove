@@ -70,7 +70,7 @@
     <div class="privacy-content">
 
       <h1>Currency Converter — Privacy Policy &amp; Terms of Use</h1>
-      <p class="last-updated">Effective date: April 13, 2026 &nbsp;|&nbsp; Last updated: December 27, 2026</p>
+      <p class="last-updated">Effective date: April 13, 2026 &nbsp;|&nbsp; Last updated: December 28, 2026</p>
 
       <p class="lead">This document contains both the <strong>Privacy Policy</strong> and the <strong>Terms of Use</strong> for Currency Converter. Please read both sections carefully before using the App.</p>
 
@@ -167,6 +167,26 @@
           <td>Fetching exchange rates from open.er-api.com and, from version 2.0, chart history from api.frankfurter.dev</td>
           <td>None (no personal data sent)</td>
         </tr>
+        <tr>
+          <td>Swift Charts (from version 2.0)</td>
+          <td>Draws the rate charts</td>
+          <td>None (on-device only)</td>
+        </tr>
+        <tr>
+          <td>WidgetKit (from version 2.0)</td>
+          <td>Home Screen and Lock Screen widgets</td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td>App Intents (from version 2.0)</td>
+          <td>The Convert Currency action for Siri and Shortcuts, and choosing a widget's currencies</td>
+          <td>None by us (Siri itself is run by Apple under its own privacy policy)</td>
+        </tr>
+        <tr>
+          <td>StoreKit</td>
+          <td>Shows Apple's standard "Rate this app" prompt</td>
+          <td>None (handled by Apple; we receive nothing)</td>
+        </tr>
       </table>
       <p>The exchange rate data is fetched from open.er-api.com and, for charts from version 2.0, from api.frankfurter.dev. Both are public APIs that do not require authentication, API keys, or any user-identifying information. We have no data-sharing relationship with these services.</p>
       <p>We do not use Firebase, Google Analytics, Facebook SDK, Unity, AdMob, Crashlytics, Sentry, Amplitude, Mixpanel, or any other third-party data collection tool.</p>
@@ -237,7 +257,7 @@
 
       <!-- 10. Data Retention -->
       <h2>10. Data Retention</h2>
-      <p>We do not operate servers, databases, or cloud storage of any kind. We do not retain any user data. All data associated with Currency Converter exists exclusively on your personal device:</p>
+      <p>Currency Converter has no server, database or cloud storage of ours behind it, and we do not receive or keep any data from it. All data associated with Currency Converter exists exclusively on your personal device:</p>
       <table class="legal-table" aria-label="Data retention practices" tabindex="0">
         <tr>
           <th>Data Type</th>
@@ -254,12 +274,17 @@
           <td>Device (local cache)</td>
           <td>Until App is deleted or rates are refreshed</td>
         </tr>
+        <tr>
+          <td>Charts you opened (from version 2.0)</td>
+          <td>Device (App's cache directory)</td>
+          <td>Until the same chart is loaded again, the operating system clears it, or the App is deleted</td>
+        </tr>
       </table>
       <p>When you delete the App, all associated data is permanently removed from your device by the operating system.</p>
 
       <!-- 11. International Considerations -->
       <h2>11. International Considerations</h2>
-      <p>Currency Converter is available worldwide through the Apple App Store. The App's only external network communication (fetching exchange rates from open.er-api.com and, for charts from version 2.0, api.frankfurter.dev) involves the transfer of non-personal currency rate data only. No personal data is transferred internationally or otherwise. All user preferences and settings remain on your local device at all times, regardless of your geographic location.</p>
+      <p>Currency Converter is available worldwide through the Apple App Store. The App's only external network communication (fetching exchange rates from open.er-api.com and, for charts from version 2.0, api.frankfurter.dev) involves the transfer of non-personal currency rate data only. No personal data is transferred internationally or otherwise. Your preferences and settings remain on your device, regardless of your geographic location, except for the currency codes named in the rate requests described in Section 4.</p>
 
       <!-- ======================================================== -->
       <!--                  PART II: TERMS OF USE                   -->
