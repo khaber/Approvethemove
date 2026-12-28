@@ -602,6 +602,18 @@
       "ai_generated": null
     },
     {
+      "path": "docs/images/screenshots/chat/appstore_07.webp",
+      "type": "screenshot",
+      "source_url": null,
+      "creator_or_foundry": "Approve The Move",
+      "license_type": "Own work",
+      "commercial_web_use_confirmed": null,
+      "attribution_required": null,
+      "invoice_or_license_ref": null,
+      "expiration_date": null,
+      "ai_generated": null
+    },
+    {
       "path": "docs/images/screenshots/converter/appstore_01.webp",
       "type": "screenshot",
       "source_url": null,
@@ -747,18 +759,6 @@
     },
     {
       "path": "docs/images/screenshots/flow/appstore_09.webp",
-      "type": "screenshot",
-      "source_url": null,
-      "creator_or_foundry": "Approve The Move",
-      "license_type": "Own work",
-      "commercial_web_use_confirmed": null,
-      "attribution_required": null,
-      "invoice_or_license_ref": null,
-      "expiration_date": null,
-      "ai_generated": null
-    },
-    {
-      "path": "docs/images/screenshots/flow/appstore_10.webp",
       "type": "screenshot",
       "source_url": null,
       "creator_or_foundry": "Approve The Move",

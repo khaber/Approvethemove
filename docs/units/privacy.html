@@ -70,7 +70,7 @@
     <div class="privacy-content">
 
       <h1>Unit Converter — Privacy Policy &amp; Terms of Use</h1>
-      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 22, 2026</p>
+      <p class="last-updated">Effective date: August 5, 2026 &nbsp;|&nbsp; Last updated: December 29, 2026</p>
 
       <p class="lead">This document contains both the <strong>Privacy Policy</strong> and the <strong>Terms of Use</strong> for Unit Converter. Please read both sections carefully before using the App.</p>
 
@@ -93,7 +93,7 @@
         <li><strong>No account creation</strong> — You are never required or asked to sign up, log in, create an account, or provide an email address, phone number, or any other personal identifier.</li>
         <li><strong>No analytics or tracking</strong> — We do not use any analytics frameworks, crash reporting services, telemetry tools, device fingerprinting, or usage tracking of any kind.</li>
         <li><strong>No advertising</strong> — The App contains no advertisements, no advertising SDKs, no ad identifiers (IDFA), and no advertising networks.</li>
-        <li><strong>No networking</strong> — The App itself makes no network requests: it does not connect to the internet, does not use Wi-Fi or Bluetooth for communication, and does not transmit any data to any external server, cloud service, or remote endpoint. The one exception is the optional Apple-provided "rate this app" prompt, which is operated by iOS and StoreKit and, when shown, communicates with Apple under Apple's own privacy policy — see Sections 4 and 5 below.</li>
+        <li><strong>No networking</strong> — The App itself makes no network requests: it does not connect to the internet, does not use Wi-Fi or Bluetooth for communication, and does not transmit any data to any external server, cloud service, or remote endpoint. Settings has three links that open outside the App, only when you tap them: Rate App (the App Store), Contact / Feedback (your email app) and Privacy Policy (this page). What you do there is covered by the privacy policy of that app or site.</li>
         <li><strong>No in-app purchases</strong> — No financial, billing, or payment information is collected or processed.</li>
         <li><strong>No location data</strong> — The App does not request, access, or store your geographic location.</li>
         <li><strong>No contacts or photos</strong> — The App does not access your contacts, photo library, camera, microphone, or any other device sensor beyond haptic feedback.</li>
@@ -108,9 +108,10 @@
         <li>Theme preference (System, Light, or Dark)</li>
         <li>Accent color selection</li>
         <li>Haptic feedback toggle (on or off)</li>
-        <li>Your last-used category and the two units you last converted between, so the app reopens where you left off</li>
+        <li>Your last-used category, and the units you last used in each category, so the app reopens where you left off</li>
+        <li>The conversions you add to Favorites (the category and the two units, never the numbers you type)</li>
       </ul>
-      <p>All unit conversions are calculated in real time using Apple's built-in Measurement and Dimension APIs. The numbers you type and the results are never saved, logged, or persisted &mdash; only the category and unit selections listed above are remembered.</p>
+      <p>All unit conversions are calculated in real time using Apple's built-in Measurement and Dimension APIs and conversion factors built into the App. The numbers you type and the results are never saved, logged, or persisted &mdash; only the category, unit and favorite selections listed above are remembered.</p>
       <p>This data is declared in our <strong>Privacy Manifest</strong> (PrivacyInfo.xcprivacy) under API category <code>NSPrivacyAccessedAPICategoryUserDefaults</code> with reason code <code>CA92.1</code> (access to store and retrieve user preferences), as required by Apple.</p>
       <p><strong>How to delete:</strong> You can erase all locally stored preferences at any time by deleting Unit Converter from your device. The App retains no residual data after uninstallation. Note, however, that device or iCloud backups made before you deleted the App may still contain a copy of these preferences; backups are managed by iOS and Apple, and are outside our control.</p>
 
@@ -133,12 +134,8 @@
           <td>Measurement &amp; Dimension APIs for unit conversion</td>
           <td>None</td>
         </tr>
-        <tr>
-          <td>StoreKit</td>
-          <td>In-app review prompt (Rate App)</td>
-          <td>None</td>
-        </tr>
       </table>
+      <p>Versions before 1.4 used Apple's StoreKit to show the App Store rating prompt.</p>
       <p>We do not use Firebase, Google Analytics, Facebook SDK, Unity, AdMob, Crashlytics, Sentry, Amplitude, Mixpanel, or any other third-party data collection tool.</p>
 
       <!-- 5. Apple's Data Practices -->
@@ -203,7 +200,7 @@
 
       <!-- 9. Data Retention -->
       <h2>9. Data Retention</h2>
-      <p>We do not operate servers, databases, or cloud storage of any kind. We do not retain any user data. All data associated with Unit Converter exists exclusively on your personal device:</p>
+      <p>Unit Converter has no server, database or cloud storage of ours behind it, and we do not receive or keep any data from it. All data associated with Unit Converter exists exclusively on your personal device:</p>
       <table class="legal-table" aria-label="Data retention practices" tabindex="0">
         <tr>
           <th>Data Type</th>
@@ -211,7 +208,7 @@
           <th>Retention Period</th>
         </tr>
         <tr>
-          <td>User preferences (theme, accent color, haptics, last-used category and units)</td>
+          <td>User preferences (theme, accent color, haptics, favorites, last-used category and units)</td>
           <td>Device (UserDefaults)</td>
           <td>Until App is deleted</td>
         </tr>

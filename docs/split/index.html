@@ -131,6 +131,7 @@
   <section class="content-section">
     <div class="container">
       <h2>Features</h2>
+      <p>This page describes version 2.6, which is on its way to the App Store and Google Play. Until it arrives, your app may not have everything shown here yet.</p>
       <div class="features-grid">
         <div class="feature-item">
           <h3>Expense Groups</h3>
@@ -146,7 +147,7 @@
         </div>
         <div class="feature-item">
           <h3>Smart Settlements</h3>
-          <p>The settlement engine calculates the minimum number of payments needed to settle all debts in the group.</p>
+          <p>Settle Up shows who pays whom. Simplify payments keeps the number of payments down, and when it suggests paying someone you didn&rsquo;t spend with, the app explains why. Rather pay back only the people you owe? Turn it off for the group.</p>
         </div>
         <div class="feature-item">
           <h3>Expense Categories</h3>
@@ -154,7 +155,7 @@
         </div>
         <div class="feature-item">
           <h3>CSV Export</h3>
-          <p>Export all group expenses and settlement history to CSV for your own records.</p>
+          <p>Export all group expenses and settlement history to CSV for your own records, or share a summary as text and PDF.</p>
         </div>
         <div class="feature-item">
           <h3>Shared Groups</h3>
@@ -165,8 +166,20 @@
           <p>Traveling with family? Set one person to pay for others &mdash; a parent for their children, say. Expenses still split per person, but Settle Up only suggests payments between the people who pay, and Totals by Family shows each family&rsquo;s total with everyone&rsquo;s own balance underneath.</p>
         </div>
         <div class="feature-item">
-          <h3>Easy and Kids Modes</h3>
-          <p>Easy mode shows bigger text and just the essentials, for anyone who wants it simple. Kids mode is playful and safe: nothing can be deleted.</p>
+          <h3>Your Total and Friends</h3>
+          <p>Choose which member you are, and the app adds up what you owe or are owed over your groups, one line per currency. Friends shows what is open between you and each person. Your choice stays on your device.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Saved Split</h3>
+          <p>Always the same split? Tap &ldquo;Always split this way in this group&rdquo; and new expenses in that group start with it. It is kept on your device only.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Charts</h3>
+          <p>See where a group&rsquo;s money went: total spent, by category, by person and by month. Payments between members aren&rsquo;t counted as spending.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Easy Mode</h3>
+          <p>Bigger text and buttons, fewer choices, for anyone who wants it simple. It is one switch at the top of Settings, and you can turn it off again at any time.</p>
         </div>
       </div>
     </div>
@@ -183,7 +196,7 @@
           <p><strong>Add members</strong> — Add everyone in the group with their names. Each person gets a color to tell them apart at a glance.</p>
         </div>
         <div class="step">
-          <p><strong>Group families (optional)</strong> — If one person pays for others, open Members › Payment Responsibility and choose who pays for whom.</p>
+          <p><strong>Group families (optional)</strong> — If one person pays for others, open Payment Responsibility under the group&rsquo;s members and choose who pays for whom (with Easy mode off).</p>
         </div>
         <div class="step">
           <p><strong>Log expenses</strong> — When someone pays for something, add the expense, select who paid, and choose how to split it.</p>
@@ -192,7 +205,7 @@
           <p><strong>Choose who shared it</strong> — Everyone is included by default; untick anyone who wasn't part of it. Split evenly, or switch to exact amounts, percentages or shares.</p>
         </div>
         <div class="step">
-          <p><strong>Settle up</strong> — Tap "Settle Up" to see simplified debts — who owes whom and how much, with minimal transfers.</p>
+          <p><strong>Settle up</strong> — Tap "Settle Up" to see who pays whom and how much.</p>
         </div>
         <div class="step">
           <p><strong>Record payments</strong> — When someone pays their share, record the settlement to keep the group up to date.</p>
@@ -207,7 +220,7 @@
       <div class="faq-list">
         <details class="faq-item" name="faq">
           <summary>Do my friends need the app too?</summary>
-          <p>No. You can manage everything yourself and share the results via CSV export or just by showing them the app. If they have ATM Split, you can also send them an invite link so everyone sees and adds expenses on their own device.</p>
+          <p>No. You can manage everything yourself and share a summary or a CSV export, or just show them the app. If they have ATM Split, you can also send them an invite link so everyone sees and adds expenses on their own device.</p>
         </details>
         <details class="faq-item" name="faq">
           <summary>Can I mix currencies in a single group?</summary>
@@ -215,11 +228,11 @@
         </details>
         <details class="faq-item" name="faq">
           <summary>How does the settlement calculation work?</summary>
-          <p>The app uses a debt simplification algorithm that finds the minimum number of payments needed to settle everyone up. Instead of 10 people making 20 small transfers, it might reduce it to just a handful of clean payments.</p>
+          <p>The app adds up what everyone paid and what their share was. With Simplify payments on, it combines the debts so the group needs fewer payments; that can mean paying someone you didn&rsquo;t spend with. With it off, everyone pays back the people they actually owe. Nobody&rsquo;s total changes, only who pays whom, and you can compare both lists in Edit Group before you choose.</p>
         </details>
         <details class="faq-item" name="faq">
           <summary>One of us pays for the whole family. Can the app handle that?</summary>
-          <p>Yes. In a group, go to Members › Payment Responsibility and set who pays for whom (one level deep &mdash; for example, a father for his wife and children). Everyone still has their own share of each expense, but their balances are added to the payer&rsquo;s, so Settle Up suggests payments only between the people who pay. It works in shared groups and with iCloud Sync too.</p>
+          <p>Yes. In a group, open Payment Responsibility under the members (with Easy mode off) and set who pays for whom (one level deep &mdash; for example, a father for his wife and children). Everyone still has their own share of each expense, but their balances are added to the payer&rsquo;s, so Settle Up suggests payments only between the people who pay. It works in shared groups and with iCloud Sync too.</p>
         </details>
         <details class="faq-item" name="faq">
           <summary>Can I export my group's history?</summary>
@@ -227,7 +240,11 @@
         </details>
         <details class="faq-item" name="faq">
           <summary>Is there a limit on group size or number of groups?</summary>
-          <p>No. Create as many groups as you want with as many people as you need.</p>
+          <p>The app sets no limit on the number of groups, people or expenses. Only a group you share by link has one: our relay stores up to 20,000 records (members, expenses and payments) or 32 MB of encrypted data per group.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Can iPhone and Android users share a group?</summary>
+          <p>Yes. The same invite link works on both, and everyone in the group sees the same expenses and balances. iCloud Sync is for Apple devices only; on Android, open the group&rsquo;s invite link on each of your devices instead.</p>
         </details>
       </div>
     </div>
