@@ -1,1 +1,1 @@
-{"v":1,"ios":{"server":"play.qataricards.com","minBuild":60,"on":false,"alsoOnFor":[60,61],"signIn":["apple","google"]}}
+{"v":1,"ios":{"server":"play.qataricards.com","minBuild":60,"on":true,"alsoOnFor":[],"signIn":["apple","google"]}}
