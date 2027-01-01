@@ -1202,11 +1202,12 @@ section { padding-block: clamp(72px, 8vw, 112px); }
 .app-tagline { margin-top: 5px; color: var(--text-muted); font-size: 0.76rem; font-variation-settings: 'wght' 620; letter-spacing: 0.03em; }
 .app-card > p { position: relative; z-index: 1; max-width: 58ch; color: var(--text-muted); font-size: 0.93rem; line-height: 1.7; }
 
+/* In its own row above the name: placed over the card, it covered long names. */
 .card-status {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  top: 20px;
-  right: 20px;
+  align-self: flex-end;
+  margin: -12px -12px 4px 0;
   display: inline-flex;
   align-items: center;
   min-height: 27px;
@@ -2079,7 +2080,6 @@ main { view-transition-name: page-content; }
   .apps-grid { grid-template-columns: 1fr; }
   .app-card,
   .app-card:nth-child(n) { grid-column: auto; min-height: 315px; }
-  .card-status { top: 16px; right: 16px; }
 
   .app-hero { min-height: auto; padding-block: calc(var(--header-height) + 68px) 78px; text-align: center; }
   .app-hero .container { display: flex; flex-direction: column; }
@@ -2109,7 +2109,7 @@ main { view-transition-name: page-content; }
   .stat { min-height: 86px; align-items: center; text-align: center; }
   .stat-divider { width: 100%; height: 1px; }
   .app-card { padding: 23px; }
-  .app-card-header { align-items: flex-start; padding-top: 18px; }
+  .app-card-header { align-items: flex-start; }
   .app-icon { width: 60px; height: 60px; border-radius: 15px; }
   .social-links { flex-wrap: wrap; }
   .screenshot-item { width: 74vw; max-width: 270px; }

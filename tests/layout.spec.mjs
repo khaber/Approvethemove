@@ -30,3 +30,21 @@ for (const width of [320, 390, 700]) {
     expect(offCentre).toEqual([]);
   });
 }
+
+// The "App Store" label once lay over long app names on the home page.
+test('status labels never cover an app name', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' });
+  const covered = [];
+  for (const width of [320, 360, 390, 768, 1024, 1180, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const names = await page.evaluate(() => [...document.querySelectorAll('.app-card')].filter((card) => {
+      const label = card.querySelector('.card-status').getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(card.querySelector('h3'));
+      return [...text.getClientRects()].some((line) => line.right + 4 > label.left && line.left < label.right && line.top < label.bottom && line.bottom > label.top);
+    }).map((card) => card.querySelector('h3').textContent));
+    covered.push(...names.map((name) => `${name} at ${width}px`));
+  }
+  expect(await page.locator('.app-card').count()).toBe(7);
+  expect(covered).toEqual([]);
+});
