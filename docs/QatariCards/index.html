@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1KYG1BmAYdjWtnYcJlUqtNU6HWxk2vR1rmyr/DhMc+Y='; style-src 'self' 'sha256-OrTkYjHbST1saP0LM8/aMAw1RUkLlFqixFZm65wwZb8=' 'sha256-KCpUGLTXYHsC9tyatttuQAtWyl79l0+Y1CFFy3VT72w='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-<title>Qatari Cards — Trick-Taking Card Game | Approve The Move</title>
-<meta name="description" content="The classic Qatari trick-taking card game. Play solo against AI or locally with friends. Free, no ads.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1KYG1BmAYdjWtnYcJlUqtNU6HWxk2vR1rmyr/DhMc+Y='; style-src 'self' 'sha256-OrTkYjHbST1saP0LM8/aMAw1RUkLlFqixFZm65wwZb8=' 'sha256-GF+DnWPyI8dxWla4v5wUytjBn6iAQooyf8dtepNJF7E='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Qatari Cards — The Qatari Card Game, Online | Approve The Move</title>
+<meta name="description" content="The Qatari card game of the majlis: play online with friends or new people, or alone against bots without internet. Free, no ads. For iPhone and iPad.">
 <link rel="canonical" href="https://approvethemove.com/QatariCards/">
 <meta name="author" content="Approve The Move">
 <meta name="color-scheme" content="dark light">
@@ -17,24 +17,24 @@
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* Critical shell: keeps first paint stable while the shared design system loads. */:root{color-scheme:dark;--c-bg:#070a12;--c-card:#111726;--c-text:#f7f7f2;--c-muted:#b8bfca;--c-border:rgba(231,235,242,.14);--c-accent:#83bdff;--c-header:72px}[data-theme="light"]{color-scheme:light;--c-bg:#f7f4ee;--c-card:#fffefa;--c-text:#101722;--c-muted:#45505f;--c-border:rgba(21,35,52,.14);--c-accent:#005cb8}@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--c-bg:#f7f4ee;--c-card:#fffefa;--c-text:#101722;--c-muted:#45505f;--c-border:rgba(21,35,52,.14);--c-accent:#005cb8}}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{background:var(--c-bg);-webkit-text-size-adjust:100%}body{min-height:100vh;overflow-x:hidden;background:var(--c-bg);color:var(--c-text);font-family:'Manrope',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;line-height:1.65}img{display:block;max-width:100%;height:auto}.container{width:min(100%,1228px);margin-inline:auto;padding-inline:24px}.site-header{position:fixed;z-index:100;inset:0 0 auto;height:var(--c-header);border-bottom:1px solid transparent;background:rgba(7,10,18,.78)}[data-theme="light"] .site-header{background:rgba(247,244,238,.84)}.site-header .container{display:flex;align-items:center;justify-content:space-between;height:var(--c-header)}.nav-brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--c-text);font-size:.95rem;font-weight:720;text-decoration:none}.nav-logo{width:34px;height:34px;flex:0 0 auto;border-radius:10px}.nav-menu{display:flex;align-items:center;gap:8px;list-style:none}.nav-menu a{display:inline-flex;align-items:center;min-height:44px;padding-inline:13px;color:var(--c-muted);font-size:.86rem;text-decoration:none}.theme-toggle,.nav-toggle{display:none}.js .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--c-border);border-radius:14px;background:transparent;color:var(--c-muted)}.theme-toggle svg{width:19px;height:19px}.theme-toggle .icon-sun{display:none}.theme-toggle .icon-moon{display:block}[data-theme="light"] .theme-toggle .icon-sun{display:block}[data-theme="light"] .theme-toggle .icon-moon{display:none}h1,h2,h3{color:var(--c-text);line-height:1.1}.hero{min-height:min(880px,94svh);padding-block:calc(var(--c-header) + clamp(80px,11vw,150px)) clamp(88px,10vw,140px)}.hero .container{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);grid-template-rows:auto auto auto;column-gap:clamp(48px,8vw,120px);align-items:center}.hero-badge{grid-column:1;justify-self:start;display:inline-flex;align-items:center;min-height:34px;margin-bottom:28px;padding:6px 13px;color:var(--c-accent);font-size:.72rem}.hero h1{grid-column:1;max-width:10ch;margin-bottom:28px;font-size:clamp(3.5rem,7.8vw,7.15rem);font-weight:760;letter-spacing:-.065em;line-height:.91}.hero h1 .accent{color:var(--c-accent);font-family:'Newsreader','Iowan Old Style',serif;font-style:italic}.hero>.container>p{grid-column:1;max-width:62ch;color:var(--c-muted);font-size:clamp(1.06rem,1.8vw,1.3rem);line-height:1.75}.hero-stats{grid-column:2;grid-row:1/4;display:grid;align-self:stretch;min-height:390px;padding:22px;border:1px solid var(--c-border);border-radius:34px;background:var(--c-card)}.stat{display:flex;flex-direction:column;justify-content:center;min-height:98px;padding:14px 18px}.stat-value{font-family:'Newsreader','Iowan Old Style',serif;font-size:clamp(3rem,5vw,4.7rem);line-height:.9}.stat-label{margin-top:8px;color:var(--c-muted);font-size:.7rem}.stat-divider{height:1px;background:var(--c-border)}.app-hero{min-height:660px;padding-block:calc(var(--c-header) + clamp(88px,10vw,138px)) clamp(84px,9vw,124px)}.app-hero .container{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:clamp(44px,8vw,112px);align-items:center}.app-icon-large{grid-row:1/4;width:190px;height:190px;justify-self:center;object-fit:cover;border-radius:42px}.app-hero h1{align-self:end;margin-bottom:16px;font-size:clamp(3.2rem,7vw,6.6rem);font-weight:760;letter-spacing:-.065em;line-height:.93}.app-hero .subtitle{max-width:64ch;margin-bottom:26px;color:var(--c-muted);font-size:clamp(1.04rem,1.8vw,1.22rem);line-height:1.75}.app-badges{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.badge{display:inline-flex;align-items:center;min-height:36px;padding-inline:14px;border:1px solid var(--c-border);border-radius:999px;color:var(--c-accent);font-size:.75rem}.privacy-content{width:min(100%,900px);margin-inline:auto;padding-block:calc(var(--c-header) + clamp(72px,9vw,126px)) 56px}.privacy-content h1{max-width:15ch;margin-bottom:16px;font-family:'Newsreader','Iowan Old Style',serif;font-size:clamp(3rem,6vw,5.5rem);letter-spacing:-.055em;line-height:.96}.privacy-content .last-updated{margin-bottom:44px;color:var(--c-muted)}.error-page{display:flex;min-height:100svh;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--c-header) + 48px) 24px 64px;text-align:center}.error-code{color:var(--c-accent);font-family:'Newsreader','Iowan Old Style',serif;font-size:clamp(7rem,22vw,15rem);letter-spacing:-.08em;line-height:.74}.error-page h1{margin-top:32px;font-size:clamp(1.8rem,4vw,3rem)}.error-page p{max-width:50ch;margin:16px auto 30px;color:var(--c-muted)}@media(max-width:760px){:root{--c-header:64px}.container{padding-inline:20px}.nav-brand{font-size:.82rem}.js .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}.js .nav-menu{position:absolute;top:calc(var(--c-header) - 1px);right:16px;left:16px;display:none;flex-direction:column}.js .nav-menu.open{display:flex}html:not(.js) .site-header{position:sticky;height:auto}html:not(.js) .site-header .container{height:auto;min-height:var(--c-header);flex-wrap:wrap;padding-block:8px}html:not(.js) .nav-menu{flex-wrap:wrap}.hero{min-height:auto;padding-block:calc(var(--c-header) + 70px) 88px}.hero .container{display:block}.hero h1{font-size:clamp(3.45rem,16.5vw,5.7rem)}.hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));min-height:auto;margin-top:48px;padding:13px;border-radius:24px}.stat{min-height:112px;padding:10px}.stat-divider{width:1px;height:auto}.app-hero{min-height:auto;padding-block:calc(var(--c-header) + 68px) 78px;text-align:center}.app-hero .container{display:flex;flex-direction:column}.app-icon-large{width:138px;height:138px;margin-bottom:30px;border-radius:32px}.app-hero h1{align-self:center;margin-bottom:18px;font-size:clamp(3.2rem,15vw,5.2rem)}.app-badges{justify-content:center}.privacy-content{padding-top:calc(var(--c-header) + 68px)}}@media(max-width:440px){.container{padding-inline:17px}.hero-stats{grid-template-columns:1fr}.stat{min-height:86px;align-items:center}.stat-divider{width:100%;height:1px}}</style>
-<style>/* App critical: reserves the founder note row before shared CSS arrives. */.app-icon-large{grid-row:1/5}.founder-note{grid-column:2;max-width:66ch;margin-top:30px;padding:21px 23px;border:1px solid var(--c-border);border-radius:16px;background:var(--c-card)}.founder-note p{color:var(--c-muted);font-size:.9rem;line-height:1.75}.founder-note cite{display:block;margin-top:12px;color:var(--c-accent);font-size:.73rem;font-style:normal}@media(max-width:760px){.founder-note{width:100%;margin-top:28px;text-align:left}}</style>
+<style>/* App critical: reserves the founder note row before shared CSS arrives. The last rules are for the Arabic part and for six cards in two rows. */.app-icon-large{grid-row:1/5}.founder-note{grid-column:2;max-width:66ch;margin-top:30px;padding:21px 23px;border:1px solid var(--c-border);border-radius:16px;background:var(--c-card)}.founder-note p{color:var(--c-muted);font-size:.9rem;line-height:1.75}.founder-note cite{display:block;margin-top:12px;color:var(--c-accent);font-size:.73rem;font-style:normal}@media(max-width:760px){.founder-note{width:100%;margin-top:28px;text-align:left}}.content-section[dir="rtl"] h2,.content-section[dir="rtl"] h3{font-family:inherit;letter-spacing:0;line-height:1.4}.content-section[dir="rtl"] .feature-item::before{right:24px;left:auto}.content-section[dir="rtl"] .callout{margin-top:28px}@media(min-width:980px){.features-grid.by-three{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <link rel="stylesheet" href="/css/style.css?v=20261222b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Approve The Move">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://approvethemove.com/QatariCards/">
-<meta property="og:title" content="Qatari Cards — Card Game">
-<meta property="og:description" content="The classic Qatari trick-taking card game. Play solo against AI or locally with friends. Free, no ads.">
+<meta property="og:title" content="Qatari Cards — The Qatari Card Game, Online">
+<meta property="og:description" content="The Qatari card game of the majlis: play online with friends or new people, or alone against bots without internet. Free, no ads. For iPhone and iPad.">
 <meta property="og:image" content="https://approvethemove.com/og-image.png?v=20261031">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Approve The Move — iOS apps built in Qatar">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Qatari Cards — Card Game">
-<meta name="twitter:description" content="The classic Qatari trick-taking card game. Play solo against AI or locally with friends. Free, no ads.">
+<meta name="twitter:title" content="Qatari Cards — The Qatari Card Game, Online">
+<meta name="twitter:description" content="The Qatari card game of the majlis: play online with friends or new people, or alone against bots without internet. Free, no ads. For iPhone and iPad.">
 <meta name="twitter:image" content="https://approvethemove.com/og-image.png?v=20261031">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qatari Cards","operatingSystem":"iOS","applicationCategory":"GameApplication","url":"https://approvethemove.com/QatariCards/","description":"The classic Qatari trick-taking card game. Play solo against AI or locally with friends. Free, no ads.","author":{"@type":"Organization","name":"Approve The Move"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://apps.apple.com/app/id6760917981","downloadUrl":"https://apps.apple.com/app/id6760917981"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qatari Cards","operatingSystem":"iOS","applicationCategory":"GameApplication","url":"https://approvethemove.com/QatariCards/","description":"The Qatari card game of the majlis: play online with friends or new people, or alone against bots without internet. Free, no ads. For iPhone and iPad.","author":{"@type":"Organization","name":"Approve The Move"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ar"],"sameAs":["https://apps.apple.com/app/id6760917981","https://qataricards.com/"],"downloadUrl":"https://apps.apple.com/app/id6760917981"}</script>
 <script>(function(){try{var t=localStorage.getItem("atm-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
 <body data-app="qataricards" data-accent="red">
@@ -71,16 +71,17 @@
     <div class="container">
       <img src="/images/icon-qataricards.png?v=20260827" alt="" class="app-icon-large" width="120" height="120" fetchpriority="high" decoding="async">
       <h1>Qatari Cards</h1>
-      <p class="subtitle">The classic Qatari trick-taking card game with bidding, trump selection, and team play. Solo against AI or local multiplayer.</p>
+      <p class="subtitle">The Qatari card game of the majlis, now online: one tap to a table, with friends or with new people. And still alone, without internet.</p>
       <div class="app-badges">
         <a href="https://apps.apple.com/app/id6760917981" class="badge live" target="_blank" rel="noopener">Download on the App Store &rarr;</a>
-        <span class="badge">AI Opponents</span>
-        <span class="badge">Local Multiplayer</span>
+        <span class="badge">4 or 6 Players</span>
+        <span class="badge">Free, No Ads</span>
+        <a href="#arabic" class="badge" lang="ar" dir="rtl">بالعربية</a>
       </div>
 
       <aside class="founder-note">
         <p>This is the card game played in majlis gatherings all over Qatar. I built it so the game I grew up around doesn't need a full table of four to enjoy.</p>
-        <cite>&mdash; Yousif, Doha</cite>
+        <cite>&mdash; Approve The Move, Doha</cite>
       </aside>
     </div>
   </section>
@@ -90,165 +91,155 @@
       <h2>Screenshots</h2>
       <div class="screenshot-gallery" role="region" aria-label="Qatari Cards screenshots" tabindex="0">
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_01.webp?v=20261114" alt="Qatari cards, dealt." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Qatari cards, dealt.</div>
+          <img src="/images/screenshots/QatariCards/v1_01.webp?v=20261229" alt="Qatari Cards, online" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">Qatari Cards, online</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_02.webp?v=20261114" alt="Four players, or six." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Four players, or six.</div>
+          <img src="/images/screenshots/QatariCards/v1_02.webp?v=20261229" alt="A room for your friends" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">A room for your friends</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_03.webp?v=20261114" alt="One score, shared." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">One score, shared.</div>
+          <img src="/images/screenshots/QatariCards/v1_03.webp?v=20261229" alt="A majlis of your own" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">A majlis of your own</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_04.webp?v=20261114" alt="Win the bid, call trump." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Win the bid, call trump.</div>
+          <img src="/images/screenshots/QatariCards/v1_04.webp?v=20261229" alt="Four players, or six" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">Four players, or six</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_05.webp?v=20261114" alt="Alone, or with friends." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Alone, or with friends.</div>
+          <img src="/images/screenshots/QatariCards/v1_05.webp?v=20261229" alt="A new season every month" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">A new season every month</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_06.webp?v=20261114" alt="Nine tables, to taste." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Nine tables, to taste.</div>
+          <img src="/images/screenshots/QatariCards/v1_06.webp?v=20261229" alt="Play alone, offline" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">Play alone, offline</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_07.webp?v=20261114" alt="Made for every player." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Made for every player.</div>
+          <img src="/images/screenshots/QatariCards/v1_07.webp?v=20261229" alt="Nine table looks" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">Nine table looks</div>
         </div>
         <div class="screenshot-item">
-          <img src="/images/screenshots/QatariCards/studio_08.webp?v=20261114" alt="Pull up a chair." width="720" height="1564" loading="lazy" decoding="async">
-          <div class="caption">Pull up a chair.</div>
+          <img src="/images/screenshots/QatariCards/v1_08.webp?v=20261229" alt="Fair and friendly" width="720" height="1564" loading="lazy" decoding="async">
+          <div class="caption">Fair and friendly</div>
         </div>
       </div>
       <p class="screenshot-hint">Scroll to see more &rarr;</p>
     </div>
   </section>
 
-  <section class="content-section">
+  <section class="content-section" id="online">
     <div class="container">
-      <h2>Game Modes</h2>
-      <div class="features-grid">
+      <h2>Play Online</h2>
+      <p>New in version 1.0. Sit down with the people you know, or with whoever is at the table tonight.</p>
+      <div class="features-grid by-three">
         <div class="feature-item">
-          <h3>4-Player Game</h3>
-          <p>Classic 4-player format. Two teams of two, sitting opposite each other. 8 cards each from a 32-card deck: 7 up to Ace in every suit, without the 7 of Spades, plus the Wild Card.</p>
+          <h3>Play Now</h3>
+          <p>One tap to a game with other people, for 4 or 6 players. If seats stay empty, bots take them after 20 or 30 seconds.</p>
         </div>
         <div class="feature-item">
-          <h3>6-Player Game</h3>
-          <p>Extended format with 6 players in two teams of three, in alternating seats. 8 cards each from a 48-card deck: 3 up to Ace in every suit, without the 3 of Spades, plus the Wild Card.</p>
+          <h3>Room with Friends</h3>
+          <p>A private room for whoever you invite with a code, a link or a QR code. The host chooses the bots, the game speed and the turn time, and can show one table look to everybody.</p>
         </div>
         <div class="feature-item">
-          <h3>Single Player (vs AI)</h3>
-          <p>Play against intelligent AI opponents that bid strategically and play competitively.</p>
+          <h3>Friends</h3>
+          <p>See who is online and join their room in one tap, or invite them to yours.</p>
         </div>
         <div class="feature-item">
-          <h3>Local Multiplayer</h3>
-          <p>Play with up to 5 friends on nearby devices (4 or 6 players per table) using peer-to-peer connectivity. No internet needed.</p>
+          <h3>Majlises</h3>
+          <p>Visit a public one, or create a private one for your family or friends, with its own tables and weekly ranking.</p>
         </div>
+        <div class="feature-item">
+          <h3>Seasons and Cups</h3>
+          <p>Rankings for the week and the season. A season is one month, and its first three win a cup.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Your Seat Is Kept</h3>
+          <p>Lost the connection? A bot plays for you until you are back.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Fair and friendly</h3>
+      <ul>
+        <li><strong>No sign-up needed.</strong> Start as a guest, without email or password. Or save your profile with Apple or Google, and it comes back on a new phone.</li>
+        <li><strong>No typed chat.</strong> 20 ready-made phrases, between the rounds.</li>
+        <li><strong>Report or block</strong> any player.</li>
+        <li><strong>Nothing is sold</strong> in the app, and cups and badges have no value.</li>
+      </ul>
+      <p class="callout"><strong>Online play is for people aged 18 and over.</strong> Playing alone is open to everybody.</p>
+      <div class="cta-row">
+        <a href="https://qataricards.com/" class="btn btn-primary" target="_blank" rel="noopener">More at qataricards.com &rarr;</a>
       </div>
     </div>
   </section>
 
   <section class="content-section">
     <div class="container">
+      <h2>Play Alone</h2>
+      <div class="features-grid by-three">
+        <div class="feature-item">
+          <h3>No Internet, No Profile</h3>
+          <p>Sit down against bots anywhere. Close the app, and continue later at the same card.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Four Bot Levels</h3>
+          <p>Easy, Medium, Hard and Master. You choose how fast they play, and Hint shows what the strongest bot would do.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Look Back</h3>
+          <p>Replays of your games alone, achievements, the last trick and the history of every round.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Nine Table Looks</h3>
+          <p>Classic Green, Majlis, Desert Dusk, Royal Crimson, Midnight, Pearl Diver, Coffee Souq, Falcon and Corniche, each with its own cards.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Arabic and English</h3>
+          <p>With a full right-to-left layout, colorblind-safe suits, large text and VoiceOver.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Free</h3>
+          <p>No ads, no tracking, and nothing is sold in the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="rules">
+    <div class="container">
       <h2>How to Play</h2>
-
-      <h3 class="subhead">Overview</h3>
-      <p>Qatari Cards is a trick-taking card game for two teams, played with 4 or 6 players. Everyone gets 8 cards, so every round has 8 tricks: one card from every player makes a trick, and the best card wins it. Players bid how many tricks their team will win, the top bidder picks trump, and their team tries to make the bid. There is one shared score, held by one team at a time, and the team holding 32 or more at the end of a round loses.</p>
-      <p>Play always goes counter-clockwise: the player on your right plays after you, and is always on the other team. With 4 players your partner sits opposite you. With 6, the teams alternate seats, so your partners are two seats away on each side and the player straight across is an opponent.</p>
-
-      <h3 class="subhead">Game Flow</h3>
+      <p>Two teams, 8 cards each, 8 tricks in every round. One card from every player makes a trick, and the best card wins it. There are 32 cards with 4 players, and 48 with 6.</p>
       <div class="steps">
         <div class="step">
-          <p><strong>Dealing</strong> — All the cards are dealt, 8 to each player. One of them is the Wild Card, the strongest card in the game. Whoever starts the game deals first: you against the computer, or the host with friends. The deal moves one seat to the right only when the score passes to the other team.</p>
+          <p><strong>Bid</strong> &mdash; How many of the 8 tricks will your team win? The first bid is at least 5, and every bid after it must be higher. Or say Taaf (pass), and you're out of the bidding for the rest of the round.</p>
         </div>
         <div class="step">
-          <p><strong>Bidding (Mazaad)</strong> — Bidding starts with the player on the dealer's right and goes round the table. On your turn, bid how many of the 8 tricks your team will win, or say Taaf (pass). The first bid is at least 5, and every bid after that must be higher than the last, up to 8. Taaf is final: you're out of the bidding for the rest of the round. The bidding goes on until only one player hasn't said Taaf; that player made the highest bid and becomes the declarer. A bid of 8, Thaman Aklat, ends the bidding at once. If everyone else has said Taaf and nobody has bid yet, the last player decides: bid, or say Taaf too. If everyone says Taaf, it's Majboor.</p>
+          <p><strong>Pick trump</strong> &mdash; The highest bidder names one of the four suits. For this round, it beats the other three.</p>
         </div>
         <div class="step">
-          <p><strong>Trump Selection</strong> — The declarer names one of the four suits as trump for this round. Trumps beat every other suit; only the Wild Card beats a trump.</p>
+          <p><strong>Play</strong> &mdash; If you hold the suit that was led, play it, or the Wild Card. If you don't, play any card. The highest trump takes the trick; without one, the highest card of the suit led. The round's first card can't be a trump, unless the leader has nothing but trumps (and maybe the Wild Card).</p>
         </div>
         <div class="step">
-          <p><strong>Playing Tricks</strong> — The player on the declarer's right leads the first trick, and whoever wins a trick leads the next. You can lead any card, with two exceptions: the round's first card can't be a trump, and the Wild Card can only be led as your last card. If you hold the suit that was led, you must play that suit or the Wild Card. If you can't follow, play any card: you don't have to trump, and you never have to win. The trick goes to the Wild Card if someone played it; if not, to the highest trump; if no trump was played, to the highest card of the suit led. A card of any other suit can't win, however high it is.</p>
-        </div>
-        <div class="step">
-          <p><strong>Scoring</strong> — After the 8th trick, the declarer's team has made its bid if it won at least that many tricks, and missed it if not, unless someone fell into the Wild Card trap (below). Then points move on the shared score.</p>
+          <p><strong>Push the score</strong> &mdash; There is one shared score, and nobody wants it. Make your bid, and you push that many points toward the other team. Miss it, and double comes back toward yours. The team that holds it at 32 or more after a round loses.</p>
         </div>
       </div>
 
-      <h3 class="subhead">Scoring and Winning</h3>
-      <p>There is only one score, and it always sits with one team: that team holds it. Holding the score is bad. The team holding 32 or more at the end of a round loses the game. After each round, points move one way or the other:</p>
-      <ul>
-        <li><strong>Made your bid?</strong> Push your bid toward the other team.</li>
-        <li><strong>Missed it?</strong> Push double your bid toward your own team. A missed Majboor bid costs just the bid; the Wild Card trap always costs double.</li>
-      </ul>
-      <p>If the team the points move toward already holds the score, the score goes up. If the other team holds it, the score comes down, and if it would drop below zero it flips over: the team the points moved toward now holds what's left over, and the deal moves one seat to the right. If it lands on exactly 0, it stays where it is.</p>
-      <p>For example, with your team as &ldquo;us&rdquo;:</p>
-      <ul>
-        <li>We hold 5. They bid 6 and make it, so 6 points move toward us: we hold 11.</li>
-        <li>We hold 5. We bid 7 and make it, so 7 points move toward them. 5 &minus; 7 goes below zero, so it flips: they hold 2, and the deal moves one seat.</li>
-        <li>They hold 10. We bid 6 but win only 4 tricks, so 12 points move toward us. 10 &minus; 12 goes below zero, so it flips: we hold 2, and the deal moves one seat.</li>
-        <li>We hold 27. They bid 5 and make it, so 5 points move toward us: we hold 32, and we lose.</li>
-      </ul>
-
-      <h3 class="subhead">Key Rules</h3>
+      <h3 class="subhead">Words to know at the table</h3>
       <div class="features-grid">
         <div class="feature-item">
           <h3>The Wild Card</h3>
-          <p>There is just one Wild Card. It belongs to no suit and beats every card, trumps included. When someone else leads, you can play it whenever you like, even if you could follow suit. But you can't lead with it while you still have other cards.</p>
+          <p>It beats every card, trumps included. On someone else's lead you can play it whenever you like, but you can lead it only as your last card. That's its trap: win the 7th trick with it still in your hand, and you must lead it into the last one. Then your team loses the round.</p>
         </div>
         <div class="feature-item">
-          <h3>Wild Card Endgame</h3>
-          <p>If you're still holding the Wild Card and you win the 7th trick, you have to lead the last trick with it, and your team loses the round, whatever the trick count. If your team was bidding, the bid fails and costs double. If your team was defending, the bidders get their bid, even if they were short. Playing the Wild Card on someone else's lead in the last trick is fine.</p>
+          <h3>Thaman Aklat</h3>
+          <p>&ldquo;Eight tricks&rdquo;: the highest bid, for all of them. Nobody can go higher, so the bidding stops right there.</p>
         </div>
         <div class="feature-item">
-          <h3>Taaf (Pass)</h3>
-          <p>Taaf is final. Once you say it, you're out of the bidding for the rest of the round, so think before you say it.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Majboor (Forced Bid)</h3>
-          <p>If every player says Taaf, whoever holds the Wild Card is shown to the table, must play a bid of 5, and picks trump. The good news: missing a Majboor bid costs only the bid, not double. Falling into the Wild Card trap still costs double.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Thaman Aklat (Bid 8)</h3>
-          <p>The top bid: all 8 tricks. Nobody can go higher, so the bidding stops right there. It scores like any other bid, with 8 at stake: make it and you push 8 points toward the other team; miss it and 16 come back to you.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Card Ranking</h3>
-          <p>Aces are high. From lowest to highest: 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace. The 4-player game uses 7 up to Ace; the 6-player game uses 3 up to Ace. Trumps beat every other suit, and the Wild Card beats everything.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Follow Suit</h3>
-          <p>If you hold the suit that was led, you must play that suit or the Wild Card. If you can't follow, play any card: a trump, another suit or the Wild Card. You never have to trump, and you never have to win the trick.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Opening Lead</h3>
-          <p>The very first card of each round can't be a trump, unless the leader holds nothing but trumps (and maybe the Wild Card). From the second trick on, any suit may be led.</p>
+          <h3>Majboor</h3>
+          <p>&ldquo;Forced&rdquo;: if everyone says Taaf, whoever holds the Wild Card must take the bid at 5, and picks trump. A miss costs just the 5, not double, unless the Wild Card's trap catches them.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="container">
-      <h2>Strategy Tips</h2>
-      <div class="steps">
-        <div class="step">
-          <p><strong>Bid conservatively</strong> — A missed bid costs double. Unless you hold a strong suit to name as trump, or the Wild Card, keep your bids modest.</p>
-        </div>
-        <div class="step">
-          <p><strong>Count to 8</strong> — Your team needs as many tricks as it bid. To stop the other team, you need 9 minus their bid: 4 tricks stop a bid of 5, unless someone falls into the Wild Card trap.</p>
-        </div>
-        <div class="step">
-          <p><strong>Track played cards</strong> — Pay attention to what's been played. Knowing which high cards and trumps are gone changes everything.</p>
-        </div>
-        <div class="step">
-          <p><strong>Don't hold the Wild Card too long</strong> — Use it to win a trick that matters, on someone else's lead, before the end. If you still have it near the last tricks, be careful about winning the 7th trick.</p>
-        </div>
-        <div class="step">
-          <p><strong>Coordinate with your partner</strong> — Teamwork wins games. If your partner is already winning the trick, play a low card.</p>
-        </div>
+      <div class="cta-row">
+        <a href="https://qataricards.com/how-to-play/" class="btn btn-secondary" target="_blank" rel="noopener">All the rules, with examples &rarr;</a>
       </div>
     </div>
   </section>
@@ -258,34 +249,87 @@
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq-item" name="faq">
-          <summary>How many players can play?</summary>
-          <p>4 or 6 players. You can play solo against AI bots or with up to 5 other people on nearby devices.</p>
+          <summary>Do I need an account?</summary>
+          <p>Not to play alone: that needs no profile at all. To play online, start as a guest, without email or password, or save your profile with Apple or Google to get it back on a new phone.</p>
         </details>
         <details class="faq-item" name="faq">
-          <summary>Can I play alone?</summary>
-          <p>Yes. Single-player mode lets you play against intelligent AI opponents that bid strategically and play competitively.</p>
+          <summary>Does it work without internet?</summary>
+          <p>Playing alone does, against bots at four levels. Online play needs an internet connection.</p>
         </details>
         <details class="faq-item" name="faq">
-          <summary>Do I need internet for multiplayer?</summary>
-          <p>No. Local multiplayer uses peer-to-peer connectivity over Wi-Fi and Bluetooth between nearby devices.</p>
+          <summary>Who can play online?</summary>
+          <p>People aged 18 and over. The app asks for the month and the year of your birth, and they stay on your device. Playing alone is open to everybody.</p>
         </details>
         <details class="faq-item" name="faq">
-          <summary>I've never played Qatari Cards before. Is there a tutorial?</summary>
-          <p>Yes. The app shows a quick tour the first time you open it, and How to Play is on the main menu and in Settings. In single-player games the Hint button suggests a move (not in the Daily Challenge or with friends). The rules are also on this page above. It's a trick-taking team game with bidding and trump &mdash; if you've played Spades, it will feel familiar.</p>
+          <summary>I lost my connection during a game. Is my seat gone?</summary>
+          <p>No. A bot plays for you, and you can come back until the game ends. If you don't come back, or miss most of the game, it counts as a loss.</p>
         </details>
         <details class="faq-item" name="faq">
-          <summary>What does the Wild Card do?</summary>
-          <p>The Wild Card beats every other card in the game, trumps included, and you can play it on someone else's lead even when you could follow suit. But there's a catch: you can only lead it as your last card. If you win the 7th trick still holding it, you must lead it into the last trick, and your team loses the round. If you were bidding, the bid fails and costs double; if you were defending, the bidders get their bid. It's powerful but risky.</p>
+          <summary>I'm updating from an older version. What do I keep?</summary>
+          <p>Your saved game, your achievements and your replays are still there.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>I've never played before. Where do I start?</summary>
+          <p>The app shows a quick tour the first time you open it, and all the rules are in How to Play. When you play alone, the Hint button suggests a move.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Somebody behaves badly. What can I do?</summary>
+          <p>Report or block them in the app. There is no typed chat, only ready-made phrases.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>How do I delete my online profile?</summary>
+          <p>In the app: Settings, then Online and privacy, then Delete Online Profile. If you no longer have the app, write to us. <a href="delete-profile.html">This page explains both</a>, and what is deleted.</p>
         </details>
       </div>
+      <p class="note">Another question? Write to <a href="mailto:support@approvethemove.com?subject=Qatari%20Cards">support@approvethemove.com</a>, in Arabic or English.</p>
     </div>
   </section>
 
   <section class="content-section">
     <div class="container">
       <h2>Privacy</h2>
-      <p>No accounts, no ads, no tracking. Your settings, statistics, saved game and replays stay on your device. In local multiplayer, your display name and your moves go only to the nearby devices at your table. Nothing is sent to us unless you choose to donate a finished game's replay, which is stored in Apple's iCloud without your name; donating is off by default.</p>
-      <p><a href="privacy.html">Read full privacy policy &rarr;</a></p>
+      <p>No ads, no tracking, no analytics services. The app never asks for your real name, email address, phone number, contacts, photos or location.</p>
+      <p>Playing alone, your games stay on your device, unless you choose to donate a finished one to help improve the bots. Playing online, our own server in Qatar keeps your profile, your online games, your friends and majlises, and reports. The policy says what exactly, why, and for how long.</p>
+      <p><a href="privacy-1.html">Privacy policy and terms &rarr;</a></p>
+      <p><a href="delete-profile.html">Delete your online profile &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="content-section" id="arabic" lang="ar" dir="rtl">
+    <div class="container">
+      <h2>أوراق قطرية</h2>
+      <p>«أوراق قطرية» (Qatari Cards) هي لعبة الورق القطرية التي يلعبها الناس جيلًا بعد جيل في البيوت والمجالس في قطر والخليج. العبها عبر الإنترنت مع الآخرين، أو وحدك ضد الروبوتات.</p>
+      <div class="features-grid by-three">
+        <div class="feature-item">
+          <h3>العب الآن</h3>
+          <p>لمسة واحدة إلى لعبة مع آخرين، لـ 4 أو 6 لاعبين. إذا بقيت مقاعد فارغة، تكملها الروبوتات بعد 20 أو 30 ثانية.</p>
+        </div>
+        <div class="feature-item">
+          <h3>غرفة مع الأصدقاء</h3>
+          <p>ادعُ أصدقاءك برمز أو رابط. واعرف من هو متصل وانضم إلى غرفته بلمسة واحدة.</p>
+        </div>
+        <div class="feature-item">
+          <h3>المجالس</h3>
+          <p>زر مجلسًا مفتوحًا للجميع، أو أنشئ مجلسًا خاصًا لعائلتك أو أصدقائك، له طاولاته وترتيبه الأسبوعي.</p>
+        </div>
+        <div class="feature-item">
+          <h3>مواسم وكؤوس</h3>
+          <p>ترتيب للأسبوع وللموسم. الموسم شهر واحد، ويفوز الثلاثة الأوائل فيه بكأس.</p>
+        </div>
+        <div class="feature-item">
+          <h3>العب وحدك</h3>
+          <p>يعمل دون إنترنت ودون ملف شخصي. أربعة مستويات للروبوتات: سهل ومتوسط وصعب ومحترف.</p>
+        </div>
+        <div class="feature-item">
+          <h3>مجانية</h3>
+          <p>لا إعلانات ولا تتبّع، ولا يُباع شيء داخل التطبيق.</p>
+        </div>
+      </div>
+      <p class="callout"><strong>اللعب عبر الإنترنت لمن هم في سن 18 فأكثر.</strong></p>
+      <p>للمزيد: <a href="https://qataricards.com/ar/" target="_blank" rel="noopener">qataricards.com</a></p>
+      <p><a href="privacy-1.html#arabic">الخصوصية والشروط</a></p>
+      <p><a href="delete-profile.html#arabic">حذف ملف اللعب عبر الإنترنت</a></p>
+      <p>للأسئلة: <a href="mailto:support@approvethemove.com?subject=Qatari%20Cards">support@approvethemove.com</a></p>
     </div>
   </section>
 
@@ -295,9 +339,9 @@
     <div class="container">
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="mailto:support@approvethemove.com">Support</a>
-        <a href="https://www.instagram.com/yousif.ameen" target="_blank" rel="noopener">Instagram</a>
+        <a href="privacy-1.html">Privacy</a>
+        <a href="delete-profile.html">Delete a Profile</a>
+        <a href="mailto:support@approvethemove.com?subject=Qatari%20Cards">Support</a>
       </div>
       <p>&copy; 2026 Approve The Move. All rights reserved.</p>
       <p class="footer-signoff" lang="ar" dir="rtl">صُنع بحب في الدوحة</p>
