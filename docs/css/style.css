@@ -1743,25 +1743,26 @@ a.badge:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(var(--
   margin-bottom: 36px;
   padding: 22px 24px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-inline-start: 3px solid var(--accent);
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
   background: var(--surface-soft);
   color: var(--text);
 }
 
-.privacy-content ul { margin-block: 14px; padding-left: 0; list-style: none; }
+.privacy-content ul { margin-block: 14px; padding-inline-start: 0; list-style: none; }
 
 .privacy-content li {
   position: relative;
   margin-bottom: 8px;
-  padding-left: 23px;
+  padding-inline-start: 23px;
 }
 
 .privacy-content li::before {
   content: '';
   position: absolute;
   top: 0.73em;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 7px;
   height: 7px;
   border: 1px solid var(--accent);
@@ -1801,10 +1802,16 @@ a.badge:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(var(--
 .legal-table thead,
 .legal-table tbody { display: table; width: 100%; table-layout: fixed; }
 .legal-table th,
-.legal-table td { min-width: 150px; padding: 13px 15px; overflow-wrap: anywhere; color: var(--text-muted); line-height: 1.6; text-align: left; vertical-align: top; }
+.legal-table td { min-width: 150px; padding: 13px 15px; overflow-wrap: anywhere; color: var(--text-muted); line-height: 1.6; text-align: start; vertical-align: top; }
 .legal-table th { color: var(--text); font-variation-settings: 'wght' 700; }
 .legal-table tr:not(:last-child) > * { border-bottom: 1px solid var(--border); }
 .legal-meta { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-subtle) !important; font-size: 0.82rem !important; }
+
+/* Arabic legal pages: joined letters need normal spacing and taller lines. */
+[lang="ar"] .privacy-content h1 { max-width: 20ch; font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: 0; line-height: 1.35; }
+[lang="ar"] .privacy-content :is(h2, h3) { letter-spacing: 0; line-height: 1.5; }
+[lang="ar"] .privacy-content::before { content: "الخصوصية أولًا"; letter-spacing: 0; }
+[dir="rtl"] .nav-brand span::after { margin-inline: 10px 0; }
 
 .privacy-hub-grid {
   display: grid;

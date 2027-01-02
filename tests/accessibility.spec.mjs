@@ -64,7 +64,7 @@ for (const { name, url } of pages()) {
       };
     });
     expect(found).toEqual({
-      h1: 1, skipped: [], landmarks: [], language: 'en', arabicWithoutLang: [], cutOff: [], sideways: 0, smallTargets: 0,
+      h1: 1, skipped: [], landmarks: [], language: name.endsWith('-ar.html') ? 'ar' : 'en', arabicWithoutLang: [], cutOff: [], sideways: 0, smallTargets: 0,
     });
   });
 }
